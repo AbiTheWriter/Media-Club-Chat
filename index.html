@@ -11,46 +11,59 @@
       margin: 0; padding: 0;
       background-color: #ffffff; color: #333333;
       display: flex; flex-direction: column; height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
     }
+    
+    /* Dark Mode Body Override */
+    body.dark-mode { background-color: #333333; color: #f1f9fe; }
+    
     .header {
       background-color: #78c5f1; color: #333333;
       padding: 15px; font-weight: bold; font-size: 1.2em;
       text-align: center; border-bottom: 2px solid #e0e0e0;
+      display: flex; justify-content: space-between; align-items: center;
     }
+    .header-title { flex: 1; text-align: center; margin-left: 50px; }
+    
+    /* Dark Mode Button */
+    .dark-toggle-btn {
+      background: #008080; color: white; border: none; padding: 6px 12px;
+      border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .dark-toggle-btn:hover { transform: scale(1.05); }
+
     #lock-screen {
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      flex: 1; padding: 20px; background-color: #ffffff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex: 1; padding: 20px; background-color: transparent;
     }
     .lock-card { text-align: center; width: 100%; max-width: 300px; }
-    .lock-card p { font-size: 1em; margin-bottom: 15px; color: #333333; }
+    .lock-card p { font-size: 1em; margin-bottom: 15px; }
+    body.dark-mode .lock-card p { color: #ffffff; }
+    
     #pin-input {
       width: 100%; padding: 12px; font-size: 1.4em; letter-spacing: 6px;
       text-align: center; border: 2px solid #e0e0e0; border-radius: 6px;
-      outline: none; margin-bottom: 15px; transition: border-color 0.2s;
+      outline: none; margin-bottom: 15px; background: #ffffff; color: #333333;
     }
-    #pin-input:focus { border-color: #78c5f1; }
     #unlock-btn {
       background-color: #008080; color: #ffffff; font-weight: bold;
       border: none; padding: 12px; border-radius: 6px;
-      cursor: pointer; width: 100%; font-size: 1em; transition: opacity 0.2s;
+      cursor: pointer; width: 100%; font-size: 1em;
     }
-    #unlock-btn:hover { opacity: 0.9; }
     #error-msg { color: #d93025; font-size: 0.9em; margin-top: 10px; min-height: 20px; }
+    
     #chat-screen { display: none; flex-direction: column; flex: 1; overflow: hidden; position: relative; }
-    #chat-box { flex: 1; overflow-y: auto; padding: 15px; background-color: #ffffff; display: flex; flex-direction: column; }
+    #chat-box { flex: 1; overflow-y: auto; padding: 15px; background-color: transparent; display: flex; flex-direction: column; }
     .chat-utilities { display: flex; justify-content: flex-end; padding-bottom: 10px; width: 100%; }
-    .clear-btn {
-      background: none; border: none; color: #d93025; font-weight: bold;
-      font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px;
-    }
-    .clear-btn:hover { background-color: #fce8e6; }
+    .clear-btn { background: none; border: none; color: #d93025; font-weight: bold; font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px; }
+    .clear-btn:hover { background-color: rgba(217, 48, 37, 0.1); }
     
     #confirm-overlay {
       display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 10;
+      background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 10;
     }
-    .confirm-box { background: white; padding: 20px; border-radius: 8px; text-align: center; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .confirm-box { background: white; color: #333333; padding: 20px; border-radius: 8px; text-align: center; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .confirm-box p { margin: 0 0 15px 0; font-size: 0.95em; font-weight: bold; }
     .confirm-buttons { display: flex; gap: 10px; justify-content: center; }
     .btn-yes { background-color: #d93025; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -59,10 +72,11 @@
     .msg-wrapper { display: flex; width: 100%; margin-bottom: 12px; }
     .msg-wrapper.my-msg { justify-content: flex-end; }
     .msg-wrapper.other-msg { justify-content: flex-start; }
-    .msg-container { padding: 8px 12px; border-radius: 8px; max-width: 80%; word-wrap: break-word; position: relative; }
+    .msg-container { padding: 8px 12px; border-radius: 8px; max-width: 80%; word-wrap: break-word; position: relative; color: #333333; }
     .my-msg .msg-container { border-right: 4px solid; border-radius: 8px 8px 0px 8px; }
     .other-msg .msg-container { border-left: 4px solid; border-radius: 8px 8px 8px 0px; }
     
+    /* Bubble Themes (Modified slightly for dark mode reading safety) */
     .theme-red { background-color: #ffeae8; border-color: #ef4444 !important; }
     .theme-orange { background-color: #ffedd5; border-color: #f97316 !important; }
     .theme-yellow { background-color: #fef9c3; border-color: #eab308 !important; }
@@ -73,17 +87,23 @@
     
     .msg-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 15px; }
     .username { font-weight: bold; font-size: 0.85em; color: #333333; }
-    .timestamp { font-size: 0.75em; color: #777777; }
-    .text { font-size: 0.95em; color: #333333; }
-    #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: #ffffff; min-height: 22px; }
-    .controls-area { display: flex; flex-direction: column; border-top: 1px solid #e0e0e0; background: #ffffff; }
+    .timestamp { font-size: 0.75em; color: #666666; }
+    #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: transparent; min-height: 22px; }
+    body.dark-mode #typing-indicator { color: #e0e0e0; }
+    
+    .controls-area { display: flex; flex-direction: column; border-top: 1px solid #e0e0e0; background: #ffffff; transition: background 0.3s; }
+    body.dark-mode .controls-area { background: #222222; border-top: 1px solid #444444; }
+    
     .config-panel { display: flex; justify-content: space-between; align-items: center; padding: 8px 15px 0 15px; }
     .emoji-row { display: flex; gap: 12px; }
     .emoji-option { font-size: 1.3em; cursor: pointer; user-select: none; transition: transform 0.1s; }
     .emoji-option:hover { transform: scale(1.2); }
+    
     .theme-picker { display: flex; gap: 6px; align-items: center; }
     .theme-label { font-size: 0.75em; color: #777777; font-weight: bold; margin-right: 2px; }
-    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.1); transition: transform 0.1s; }
+    body.dark-mode .theme-label { color: #bbbbbb; }
+    
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.2); transition: transform 0.1s; }
     .color-dot:hover { transform: scale(1.2); }
     .dot-red { background-color: #ef4444; }
     .dot-orange { background-color: #f97316; }
@@ -92,15 +112,30 @@
     .dot-cyan { background-color: #06b6d4; }
     .dot-blue { background-color: #78c5f1; }
     .dot-purple { background-color: #a855f7; }
-    .input-area { display: flex; padding: 10px 15px 15px 15px; background: #ffffff; }
-    #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; }
+    
+    .input-container-row { display: flex; flex-direction: column; width: 100%; padding: 10px 15px 15px 15px; }
+    .input-area { display: flex; width: 100%; }
+    
+    #message-input {
+      flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none;
+      background-color: #ffffff; color: #333333; transition: background 0.3s, color 0.3s;
+    }
+    body.dark-mode #message-input { background-color: #444444; color: #ffffff; border: 1px solid #555555; }
     #message-input:focus { border-color: #78c5f1; }
+    
     #send-btn { background-color: #78c5f1; color: #333333; border: none; padding: 0 20px; margin-left: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     #send-btn:hover { background-color: #5bb3e5; }
+    
+    /* Character Count Counter Text */
+    .char-counter { font-size: 0.7em; color: #888888; text-align: right; margin-top: 4px; padding-right: 5px; }
+    body.dark-mode .char-counter { color: #aaaaaa; }
   </style>
 </head>
 <body>
-  <div class="header">Media Club Chat!</div>
+  <div class="header">
+    <div class="header-title">Media Club Chat!</div>
+    <button class="dark-toggle-btn" onclick="toggleDarkMode()">☀️/🌙</button>
+  </div>
 
   <!-- Screen 1: Passcode Entry Screen -->
   <div id="lock-screen">
@@ -114,7 +149,7 @@
 
   <!-- Screen 2: Active Chat Screen -->
   <div id="chat-screen">
-    <!-- Safe Custom Clear Overlay (Works Everywhere Without Server Blocks) -->
+    <!-- Safe Built-in Overlay Modal -->
     <div id="confirm-overlay">
       <div class="confirm-box">
         <p>Delete all chat history? This cannot be undone.</p>
@@ -150,9 +185,13 @@
         </div>
       </div>
       
-      <div class="input-area">
-        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
-        <button id="send-btn" onclick="sendMessage()">Send</button>
+      <div class="input-container-row">
+        <div class="input-area">
+          <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" maxlength="150" oninput="updateCharCounter()">
+          <button id="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+        <!-- Live character ticker limit element -->
+        <div id="char-count-text" class="char-counter">0 / 150 characters</div>
       </div>
     </div>
   </div>
@@ -164,6 +203,26 @@
 
     let currentUsername = "";
     let typingTimeout = null;
+
+    // Load Dark Mode Preference on startup
+    if (localStorage.getItem('mediaClubDarkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('mediaClubDarkMode', 'enabled');
+      } else {
+        localStorage.setItem('mediaClubDarkMode', 'disabled');
+      }
+    }
+
+    function updateCharCounter() {
+      const input = document.getElementById('message-input');
+      const counter = document.getElementById('char-count-text');
+      counter.innerText = `${input.value.length} / 150 characters`;
+    }
 
     function verifyMemberPin() {
       const pin = document.getElementById('pin-input').value.trim();
@@ -203,6 +262,7 @@
       if (messages.length > 50) { messages.shift(); }
       localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
       input.value = '';
+      updateCharCounter();
       loadLocalMessages();
     }
 
@@ -256,9 +316,12 @@
 
     function insertEmoji(emoji) {
       const input = document.getElementById('message-input');
-      input.value += emoji;
-      input.focus();
-      handleTypingEvent();
+      if (input.value.length + emoji.length <= 150) {
+        input.value += emoji;
+        input.focus();
+        updateCharCounter();
+        handleTypingEvent();
+      }
     }
 
     function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
@@ -273,6 +336,10 @@
     window.addEventListener('storage', (e) => {
       if (e.key === 'mediaClubMessages' || e.key.startsWith('theme_')) { loadLocalMessages(); }
       if (e.key === 'mediaClubTyping') { checkTypingIndicator(); }
+      if (e.key === 'mediaClubDarkMode') {
+        if (e.newValue === 'enabled') { document.body.classList.add('dark-mode'); } 
+        else { document.body.classList.remove('dark-mode'); }
+      }
     });
 
     setInterval(checkTypingIndicator, 500);
@@ -287,3 +354,4 @@
   </script>
 </body>
 </html>
+
