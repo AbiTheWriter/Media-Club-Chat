@@ -63,11 +63,12 @@
     .clear-btn { background: none; border: none; color: #d93025; font-weight: bold; font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px; }
     .clear-btn:hover { background-color: rgba(217, 48, 37, 0.1); }
     
-    #confirm-overlay {
+    #confirm-overlay, #poll-creator-overlay {
       display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1005;
     }
-    .confirm-box { background: white; color: #333333; padding: 20px; border-radius: 8px; text-align: center; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .confirm-box, .poll-create-box { background: white; color: #333333; padding: 20px; border-radius: 8px; text-align: center; width: 100%; max-width: 290px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    body.dark-mode .poll-create-box { background: #252525; color: white; }
     .confirm-box p { margin: 0 0 15px 0; font-size: 0.95em; font-weight: bold; }
     .confirm-buttons { display: flex; gap: 10px; justify-content: center; }
     .btn-yes { background-color: #d93025; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -93,6 +94,13 @@
     #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: transparent; min-height: 22px; }
     body.dark-mode #typing-indicator { color: #e0e0e0; }
 
+    /* YouTube Rating Counters Styles */
+    .yt-feedback-bar { display: flex; gap: 14px; align-items: center; margin-top: 6px; font-size: 0.78em; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 4px; }
+    .yt-rate-btn { background: none; border: none; cursor: pointer; padding: 2px 4px; border-radius: 4px; display: flex; align-items: center; gap: 3px; color: #555; font-weight: 500; }
+    .yt-rate-btn:hover { background: rgba(0,0,0,0.05); }
+    body.dark-mode .yt-rate-btn { color: #ccc; }
+    body.dark-mode .yt-rate-btn:hover { background: rgba(255,255,255,0.08); }
+
     #pinned-banner {
       background: #fff9db; padding: 10px 15px; border-bottom: 1px solid #f5e0a3; font-size: 0.85em; 
       display: flex; justify-content: space-between; align-items: center; color: #665200; font-weight: 500;
@@ -102,17 +110,20 @@
     .pin-action-btn:hover { opacity: 1 !important; }
     .chat-time-divider { text-align: center; font-size: 0.75em; color: #888888; margin: 15px 0 8px 0; font-weight: bold; letter-spacing: 0.5px; }
     body.dark-mode .chat-time-divider { color: #aaaaaa; }
-    /* Clean Online Presence Dots Linked directly to usernames */
     .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
     .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
 
     .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
     body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
-    .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; }
+    .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; text-align: left; }
     .poll-option-btn { background: #f1f9fe; border: 1px solid #78c5f1; border-radius: 6px; padding: 6px 10px; width: 100%; text-align: left; margin-bottom: 6px; font-size: 0.85em; cursor: pointer; display: flex; justify-content: space-between; transition: background 0.2s; color: #333333; }
     .poll-option-btn:hover { background: #dcf2fe; }
     body.dark-mode .poll-option-btn { background: #222222; border-color: #444444; color: #ffffff; }
     body.dark-mode .poll-option-btn:hover { background: #1a1a1a; }
+
+    /* Poll Wizard Form Text Boxes */
+    .poll-input-field { width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none; }
+    body.dark-mode .poll-input-field { background: #444; color: white; border-color: #555; }
 
     #utility-sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; border-left: 2px solid #e0e0e0; z-index: 1000; box-shadow: -4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 20px; }
     body.dark-mode #utility-sidebar { background: #252525; border-left-color: #383838; color: #ffffff; }
@@ -125,10 +136,15 @@
     .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
     .controls-area { border-top: 1px solid #e0e0e0; background: #ffffff; padding: 12px 15px; transition: background 0.3s; display: flex; flex-direction: column; gap: 8px; }
     body.dark-mode .controls-area { background: #1a1a1a; border-top-color: #333333; }
-    .emoji-row { display: flex; gap: 12px; padding-left: 5px; margin-bottom: 2px; }
+    .control-utility-row { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px; }
+    .emoji-row { display: flex; gap: 12px; padding-left: 5px; }
     .emoji-option { font-size: 1.3em; cursor: pointer; user-select: none; transition: transform 0.1s; }
     .emoji-option:hover { transform: scale(1.2); }
     
+    /* Interactive New Poll Spawner Trigger Box Button */
+    .create-poll-launcher-btn { background: #008080; color: white; border: none; font-weight: bold; padding: 4px 10px; font-size: 0.8em; border-radius: 4px; cursor: pointer; }
+    .create-poll-launcher-btn:hover { background: #006666; }
+
     .input-container-row { display: flex; flex-direction: column; width: 100%; }
     .input-area { display: flex; width: 100%; }
     #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; transition: background 0.3s, color 0.3s; }
@@ -164,7 +180,7 @@
     </div>
   </div>
 
-  <!-- Screen 1: Passcode Entry Clubhouse Door Gate -->
+  <!-- Screen 1: Passcode Clubhouse Door Gate -->
   <div id="lock-screen">
     <div class="lock-card">
       <p>Enter your personal 4-digit Join Code:</p>
@@ -194,28 +210,47 @@
       </div>
     </div>
 
+    <!-- NEW: 3-Option Interactive Custom Poll Wizard Form Box Window Modal -->
+    <div id="poll-creator-overlay">
+      <div class="poll-create-box">
+        <h3 style="margin-top:0; font-size:1.05em;">📊 Create Custom Poll</h3>
+        <input type="text" id="poll-form-q" class="poll-input-field" placeholder="Ask your question here...">
+        <input type="text" id="poll-form-opt1" class="poll-input-field" placeholder="Option 1">
+        <input type="text" id="poll-form-opt2" class="poll-input-field" placeholder="Option 2">
+        <input type="text" id="poll-form-opt3" class="poll-input-field" placeholder="Option 3">
+        <div class="confirm-buttons" style="margin-top:12px;">
+          <button class="btn-yes" style="background:#008080;" onclick="submitCustomPollForm()">Launch Poll</button>
+          <button class="btn-no" onclick="closePollCreatorWizard()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
     <div id="chat-box"></div>
     <div id="typing-indicator"></div>
-
-    <!-- Quick Footer Action Console with Clickable Emoji Row Restored -->
+    <!-- Typing Footer Dashboard with Permanent Emojis and New Poll Button Attached -->
     <div class="controls-area">
-      <div class="emoji-row">
-        <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
-        <span class="emoji-option" onclick="insertEmoji('❤️')">❤️</span>
-        <span class="emoji-option" onclick="insertEmoji('😂')">😂</span>
-        <span class="emoji-option" onclick="insertEmoji('😮')">😮</span>
-        <span class="emoji-option" onclick="insertEmoji('😢')">😢</span>
+      <div class="control-utility-row">
+        <div class="emoji-row">
+          <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
+          <span class="emoji-option" onclick="insertEmoji('❤️')">❤️</span>
+          <span class="emoji-option" onclick="insertEmoji('😂')">😂</span>
+          <span class="emoji-option" onclick="insertEmoji('😮')">😮</span>
+          <span class="emoji-option" onclick="insertEmoji('😢')">😢</span>
+        </div>
+        <!-- Clickable Action Spawner to Open the 3-Option Poll Form -->
+        <button class="create-poll-launcher-btn" onclick="openPollCreatorWizard()">📊 Create Poll</button>
       </div>
       <div class="input-container-row">
         <div class="input-area">
-          <input type="text" id="message-input" placeholder="Type a message... (use /poll)" autocomplete="off" maxlength="150" oninput="updateCharCounter()">
+          <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" maxlength="150" oninput="updateCharCounter()">
           <button id="send-btn" onclick="sendMessage()">Send</button>
         </div>
         <div id="char-count-text" class="char-counter">0 / 150 characters</div>
       </div>
     </div>
   </div>
-  <!-- Simplified Hidden Config Sidebar Drawer Container -->
+
+  <!-- Collapsible Utility Settings Sidebar Drawer Panel Layout -->
   <div id="utility-sidebar">
     <div class="sidebar-header">
       <span class="sidebar-title">⚙️ Club Settings</span>
@@ -249,7 +284,7 @@
     </div>
   </div>
 
-  <!-- Re-centered birdy JUMP! Canvas Pop-up Engine -->
+  <!-- Re-centered birdy JUMP! Arcade Popup Container -->
   <div id="game-widget-container">
     <div id="game-popup-window" style="display: flex;">
       <div class="game-header-bar">
@@ -266,7 +301,6 @@
       "1323": "Henry", "1267": "Elena", "1929": "Travis"
     };
 
-    // Beautiful static typography color signatures unique to each member
     const MEMBER_COLORS = {
       "Abi": "#2563eb", "Layla": "#db2777", "Ezra": "#7c3aed",
       "Henry": "#ea580c", "Elena": "#0d9488", "Travis": "#475569"
@@ -362,6 +396,41 @@
       }, 1500);
     }
 
+    /* --- 3-Option Form Wizard Window Controls --- */
+    function openPollCreatorWizard() { document.getElementById('poll-creator-overlay').style.display = 'flex'; }
+    function closePollCreatorWizard() { document.getElementById('poll-creator-overlay').style.display = 'none'; }
+    
+    function submitCustomPollForm() {
+      const questionText = document.getElementById('poll-form-q').value.trim();
+      const opt1 = document.getElementById('poll-form-opt1').value.trim();
+      const opt2 = document.getElementById('poll-form-opt2').value.trim();
+      const opt3 = document.getElementById('poll-form-opt3').value.trim();
+      
+      if (!questionText || !opt1 || !opt2 || !opt3) { alert("Please fill out the question and all 3 choices!"); return; }
+
+      const timestampMs = Date.now();
+      const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
+      
+      let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
+      
+      const optionsArray = [
+        { text: opt1, votes: [] },
+        { text: opt2, votes: [] },
+        { text: opt3, votes: [] }
+      ];
+
+      messages.push({
+        id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: questionText, options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme, likes: [], dislikes: []
+      });
+
+      localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
+      
+      // Wipe the form clear for next use
+      document.getElementById('poll-form-q').value = ''; document.getElementById('poll-form-opt1').value = ''; document.getElementById('poll-form-opt2').value = ''; document.getElementById('poll-form-opt3').value = '';
+      closePollCreatorWizard(); loadLocalMessages();
+    }
+
     function sendMessage() {
       const input = document.getElementById('message-input');
       const rawText = input.value.trim();
@@ -373,18 +442,9 @@
       const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
       const timestampMs = Date.now();
       
-      // FIX FIXED: Initialized data cache first to completely stop freezing crashes!
       let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
-
-      if (rawText.startsWith('/poll ')) {
-        const parts = rawText.substring(6).split('|').map(p => p.trim());
-        if (parts.length >= 2) {
-          const optionsArray = parts.slice(1).map(opt => ({ text: opt, votes: [] }));
-          messages.push({ id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: parts[0], options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme });
-        }
-      } else {
-        messages.push({ id: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme });
-      }
+      // Normal plain text chats get initial likes tracking arrays initialized right inside their index models
+      messages.push({ id: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme, likes: [], dislikes: [] });
 
       if (messages.length > 50) messages.shift();
       localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
@@ -397,6 +457,29 @@
       if (!pollMsg) return;
       pollMsg.options.forEach(opt => { const idx = opt.votes.indexOf(currentUsername); if (idx > -1) opt.votes.splice(idx, 1); });
       pollMsg.options[optionIndex].votes.push(currentUsername);
+      localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
+      loadLocalMessages();
+    }
+
+    /* --- YouTube Like and Dislike Voting Rules Engine --- */
+    function castYtRating(messageId, rateType) {
+      if (!currentUsername) return;
+      let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
+      const targetMsg = messages.find(m => m.id === messageId);
+      if (!targetMsg) return;
+
+      // Handle fail-safes for older historical array records
+      if (!targetMsg.likes) targetMsg.likes = []; if (!targetMsg.dislikes) targetMsg.dislikes = [];
+
+      const likeIdx = targetMsg.likes.indexOf(currentUsername);
+      const dislikeIdx = targetMsg.dislikes.indexOf(currentUsername);
+
+      if (rateType === 'like') {
+        if (likeIdx > -1) { targetMsg.likes.splice(likeIdx, 1); } else { targetMsg.likes.push(currentUsername); if (dislikeIdx > -1) targetMsg.dislikes.splice(dislikeIdx, 1); }
+      } else if (rateType === 'dislike') {
+        if (dislikeIdx > -1) { targetMsg.dislikes.splice(dislikeIdx, 1); } else { targetMsg.dislikes.push(currentUsername); if (likeIdx > -1) targetMsg.likes.splice(likeIdx, 1); }
+      }
+
       localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
       loadLocalMessages();
     }
@@ -414,10 +497,25 @@
       messages.forEach((msg) => {
         if (msg.timestamp && lastTimestamp && (msg.timestamp - lastTimestamp > 15 * 60 * 1000)) { const divider = document.createElement('div'); divider.className = 'chat-time-divider'; divider.textContent = `— ${msg.time} —`; chatBox.appendChild(divider); }
         if (msg.timestamp) lastTimestamp = msg.timestamp;
+        
         const isMe = (msg.name === currentUsername); const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue'); const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`; const displayName = isMe ? 'You' : escapeHtml(msg.name);
         const nameColor = MEMBER_COLORS[msg.name] || '#333333';
-        let bubbleContentHtml = msg.isPoll ? `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${msg.options.map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.id}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${o.votes.length}</strong></button>`).join('')}</div></div>` : `<div class="text">${escapeHtml(msg.text)}</div>`;
-        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.isPoll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}</div></div>`;
+        
+        // Count total reaction lists scores
+        const totalLikes = msg.likes ? msg.likes.length : 0;
+        const totalDislikes = msg.dislikes ? msg.dislikes.length : 0;
+
+        let bubbleContentHtml = '';
+
+        if (msg.isPoll) {
+          // INTERACTIVE 3-OPTION RENDERING TEMPLATE PIPELINE
+          bubbleContentHtml = `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${msg.options.map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.id}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${o.votes.length}</strong></button>`).join('')}</div></div>`;
+        } else {
+          bubbleContentHtml = `<div class="text">${escapeHtml(msg.text)}</div>`;
+        }
+
+        // Structural construction with custom interactive rating loops bundled inside templates
+        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.isPoll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}<div class="yt-feedback-bar"><button class="yt-rate-btn" onclick="castYtRating('${msg.id}', 'like')">👍 <span>${totalLikes}</span></button><button class="yt-rate-btn" onclick="castYtRating('${msg.id}', 'dislike')">👎 <span>${totalDislikes}</span></button></div></div></div>`;
         chatBox.appendChild(wrapper);
       });
       chatBox.scrollTop = chatBox.scrollHeight; updateOnlineStatusUI();
@@ -445,19 +543,10 @@
     /* Arcade Engine Logic */
     const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d');
     let gameLoopId = null, birdY = 150, birdVelocity = 0, birdGravity = 0.4, birdJump = -5.5, pipes = [], score = 0, gameActive = false;
-    function toggleGameWindow() { const win = document.getElementById('game-widget-container'); if (win.style.display === 'flex') { win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; } else { win.style.display === 'flex'; win.style.display = 'flex'; canvas.focus(); resetGameEngine(); } }
+    function toggleGameWindow() { const win = document.getElementById('game-widget-container'); if (win.style.display === 'flex') { win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; } else { win.style.display = 'flex'; canvas.focus(); resetGameEngine(); } }
     function resetGameEngine() { birdY = 130; birdVelocity = 0; score = 0; pipes = [{ x: canvas.width, topHeight: 80, bottomY: 180 }]; gameActive = true; if (gameLoopId) cancelAnimationFrame(gameLoopId); runArcadeLoop(); }
-    
-    function triggerJumpOrRestart(e) {
-      if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
-      if (e.type === 'keydown') e.preventDefault();
-      if (!gameActive) { resetGameEngine(); return; }
-      birdVelocity = birdJump;
-    }
-    canvas.addEventListener('mousedown', triggerJumpOrRestart);
-    canvas.addEventListener('touchstart', triggerJumpOrRestart);
-    canvas.addEventListener('keydown', triggerJumpOrRestart);
-
+    function triggerJumpOrRestart(e) { if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return; if (e.type === 'keydown') e.preventDefault(); if (!gameActive) { resetGameEngine(); return; } birdVelocity = birdJump; }
+    canvas.addEventListener('mousedown', triggerJumpOrRestart); canvas.addEventListener('touchstart', triggerJumpOrRestart); canvas.addEventListener('keydown', triggerJumpOrRestart);
     function runArcadeLoop() { ctx.fillStyle = "#70c5ce"; ctx.fillRect(0, 0, canvas.width, canvas.height); birdVelocity += birdGravity; birdY += birdVelocity; ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(40, birdY, 9, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(46, birdY + 1, 3, 0, Math.PI * 2); ctx.fill(); if (birdY > canvas.height - 10 || birdY < 0) gameActive = false; ctx.fillStyle = "#22c55e"; for (let i = pipes.length - 1; i >= 0; i--) { let p = pipes[i]; p.x -= 2; ctx.fillRect(p.x, 0, 32, p.topHeight); ctx.fillRect(p.x, p.bottomY, 32, canvas.height - p.bottomY); if (40 + 9 > p.x && 40 - 9 < p.x + 32) { if (birdY - 9 < p.topHeight || birdY + 9 > p.bottomY) gameActive = false; } if (p.x === 20) { score++; } if (p.x < -35) pipes.splice(i, 1); } if (pipes.length === 0 || pipes[pipes.length - 1].x === canvas.width - 110) { let topH = Math.floor(Math.random() * (canvas.height - 150)) + 30; pipes.push({ x: canvas.width, topHeight: topH, bottomY: topH + 95 }); } ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px Arial"; ctx.fillText(`Score: ${score}`, 15, 25); if (gameActive) { gameLoopId = requestAnimationFrame(runArcadeLoop); } else { ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#ffffff"; ctx.font = "bold 18px Arial"; ctx.fillText("GAME OVER", 65, 120); ctx.font = "11px Arial"; ctx.fillText("Press Space, Enter, or Tap Screen to Restart!", 12, 165); } }
   </script>
 </body>
