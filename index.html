@@ -102,7 +102,7 @@
     .pin-action-btn:hover { opacity: 1 !important; }
     .chat-time-divider { text-align: center; font-size: 0.75em; color: #888888; margin: 15px 0 8px 0; font-weight: bold; letter-spacing: 0.5px; }
     body.dark-mode .chat-time-divider { color: #aaaaaa; }
-    /* Clean Inline Status Tracking Indicators */
+    /* Clean Online Presence Dots Linked directly to usernames */
     .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
     .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
 
@@ -123,27 +123,38 @@
     .sidebar-close-btn { background: none; border: none; font-size: 1.3em; cursor: pointer; color: #888; }
     .sidebar-section { margin-bottom: 25px; }
     .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
-    /* Clean Inline Status Tracking Indicators */
-    .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
-    .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .controls-area { border-top: 1px solid #e0e0e0; background: #ffffff; padding: 12px 15px; transition: background 0.3s; display: flex; flex-direction: column; gap: 8px; }
+    body.dark-mode .controls-area { background: #1a1a1a; border-top-color: #333333; }
+    .emoji-row { display: flex; gap: 12px; padding-left: 5px; margin-bottom: 2px; }
+    .emoji-option { font-size: 1.3em; cursor: pointer; user-select: none; transition: transform 0.1s; }
+    .emoji-option:hover { transform: scale(1.2); }
+    
+    .input-container-row { display: flex; flex-direction: column; width: 100%; }
+    .input-area { display: flex; width: 100%; }
+    #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; transition: background 0.3s, color 0.3s; }
+    body.dark-mode #message-input { background-color: #333333; color: #ffffff; border: 1px solid #444444; }
+    #message-input:focus { border-color: #78c5f1; }
+    #send-btn { background-color: #78c5f1; color: #333333; border: none; padding: 0 20px; margin-left: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    #send-btn:hover { background-color: #5bb3e5; }
+    .char-counter { font-size: 0.7em; color: #888888; text-align: right; margin-top: 4px; padding-right: 5px; }
+    body.dark-mode .char-counter { color: #aaaaaa; }
 
-    .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
-    body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
-    .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; }
-    .poll-option-btn { background: #f1f9fe; border: 1px solid #78c5f1; border-radius: 6px; padding: 6px 10px; width: 100%; text-align: left; margin-bottom: 6px; font-size: 0.85em; cursor: pointer; display: flex; justify-content: space-between; transition: background 0.2s; color: #333333; }
-    .poll-option-btn:hover { background: #dcf2fe; }
-    body.dark-mode .poll-option-btn { background: #222222; border-color: #444444; color: #ffffff; }
-    body.dark-mode .poll-option-btn:hover { background: #1a1a1a; }
+    .theme-picker { display: flex; gap: 6px; align-items: center; }
+    .theme-label { font-size: 0.75em; color: #777777; font-weight: bold; margin-right: 2px; }
+    body.dark-mode .theme-label { color: #bbbbbb; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.2); transition: transform 0.1s; }
+    .color-dot:hover { transform: scale(1.2); }
+    .dot-red { background-color: #ef4444; } .dot-orange { background-color: #f97316; } .dot-yellow { background-color: #eab308; } .dot-green { background-color: #5bb335; } .dot-cyan { background-color: #06b6d4; } .dot-blue { background-color: #78c5f1; } .dot-purple { background-color: #a855f7; }
 
-    #utility-sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; border-left: 2px solid #e0e0e0; z-index: 1000; box-shadow: -4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 20px; }
-    body.dark-mode #utility-sidebar { background: #252525; border-left-color: #383838; color: #ffffff; }
-    #utility-sidebar.open { right: 0; }
-    .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 15px; }
-    body.dark-mode .sidebar-header { border-bottom-color: #383838; }
-    .sidebar-title { font-weight: bold; font-size: 1.1em; color: #008080; }
-    .sidebar-close-btn { background: none; border: none; font-size: 1.3em; cursor: pointer; color: #888; }
-    .sidebar-section { margin-bottom: 25px; }
-    .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
+    .audio-switch-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; }
+    .sidebar-arcade-btn { background: #f97316; color: white; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9em; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .sidebar-arcade-btn:hover { background: #ea580c; }
+    #game-widget-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    #game-popup-window { flex-direction: column; background: #222; border: 3px solid #f97316; border-radius: 8px; overflow: hidden; }
+    .game-header-bar { background: #f97316; color: white; padding: 6px 12px; font-weight: bold; font-size: 0.85em; display: flex; justify-content: space-between; }
+    #game-canvas { background: #70c5ce; display: block; cursor: pointer; outline: none; }
+  </style>
+</head>
 <body>
   <div class="header">
     <div class="header-title">Media Club Chat!</div>
@@ -153,7 +164,7 @@
     </div>
   </div>
 
-  <!-- Screen 1: Passcode Entry Gate Page -->
+  <!-- Screen 1: Passcode Entry Clubhouse Door Gate -->
   <div id="lock-screen">
     <div class="lock-card">
       <p>Enter your personal 4-digit Join Code:</p>
@@ -186,7 +197,7 @@
     <div id="chat-box"></div>
     <div id="typing-indicator"></div>
 
-    <!-- Quick-Write Field with Original Quick-Tap Emojis Row -->
+    <!-- Quick Footer Action Console with Clickable Emoji Row Restored -->
     <div class="controls-area">
       <div class="emoji-row">
         <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
@@ -204,7 +215,7 @@
       </div>
     </div>
   </div>
-  <!-- Simplified Config Dashboard Sidebar Drawer -->
+  <!-- Simplified Hidden Config Sidebar Drawer Container -->
   <div id="utility-sidebar">
     <div class="sidebar-header">
       <span class="sidebar-title">⚙️ Club Settings</span>
@@ -238,7 +249,7 @@
     </div>
   </div>
 
-  <!-- Re-centered birdy JUMP! Arcade Popup Container -->
+  <!-- Re-centered birdy JUMP! Canvas Pop-up Engine -->
   <div id="game-widget-container">
     <div id="game-popup-window" style="display: flex;">
       <div class="game-header-bar">
@@ -255,7 +266,7 @@
       "1323": "Henry", "1267": "Elena", "1929": "Travis"
     };
 
-    // Maps custom static signature colors for user labels to stand out cleanly
+    // Beautiful static typography color signatures unique to each member
     const MEMBER_COLORS = {
       "Abi": "#2563eb", "Layla": "#db2777", "Ezra": "#7c3aed",
       "Henry": "#ea580c", "Elena": "#0d9488", "Travis": "#475569"
@@ -362,13 +373,14 @@
       const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
       const timestampMs = Date.now();
       
+      // FIX FIXED: Initialized data cache first to completely stop freezing crashes!
       let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
 
       if (rawText.startsWith('/poll ')) {
         const parts = rawText.substring(6).split('|').map(p => p.trim());
         if (parts.length >= 2) {
           const optionsArray = parts.slice(1).map(opt => ({ text: opt, votes: [] }));
-          messages.push({ id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: parts, options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme });
+          messages.push({ id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: parts[0], options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme });
         }
       } else {
         messages.push({ id: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme });
@@ -418,7 +430,7 @@
     function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
     function closeClearModal() { document.getElementById('confirm-overlay').style.display = 'none'; }
     function executeClearHistory() { localStorage.removeItem('mediaClubMessages'); closeClearModal(); loadLocalMessages(); }
-    function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/col/g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     window.addEventListener('storage', (e) => {
       if (e.key === 'mediaClubMessages' || e.key.startsWith('theme_')) { loadLocalMessages(); const audioSetting = localStorage.getItem(`audioAlerts_${currentUsername}`); if (e.key === 'mediaClubMessages' && audioSetting !== 'disabled' && document.hidden) { NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{}); } }
@@ -433,7 +445,7 @@
     /* Arcade Engine Logic */
     const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d');
     let gameLoopId = null, birdY = 150, birdVelocity = 0, birdGravity = 0.4, birdJump = -5.5, pipes = [], score = 0, gameActive = false;
-    function toggleGameWindow() { const win = document.getElementById('game-widget-container'); if (win.style.display === 'flex') { win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; } else { win.style.display = 'flex'; canvas.focus(); resetGameEngine(); } }
+    function toggleGameWindow() { const win = document.getElementById('game-widget-container'); if (win.style.display === 'flex') { win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; } else { win.style.display === 'flex'; win.style.display = 'flex'; canvas.focus(); resetGameEngine(); } }
     function resetGameEngine() { birdY = 130; birdVelocity = 0; score = 0; pipes = [{ x: canvas.width, topHeight: 80, bottomY: 180 }]; gameActive = true; if (gameLoopId) cancelAnimationFrame(gameLoopId); runArcadeLoop(); }
     
     function triggerJumpOrRestart(e) {
