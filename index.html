@@ -36,7 +36,8 @@
       background: none; border: none; font-size: 1.2em; cursor: pointer;
       transition: transform 0.2s; padding: 5px;
     }
-    .settings-toggle-btn:hover { transform: rotate(45deg); }    #lock-screen {
+    .settings-toggle-btn:hover { transform: rotate(45deg); }
+    #lock-screen {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       flex: 1; padding: 20px; background-color: transparent;
     }
@@ -70,12 +71,12 @@
     .confirm-box p { margin: 0 0 15px 0; font-size: 0.95em; font-weight: bold; }
     .confirm-buttons { display: flex; gap: 10px; justify-content: center; }
     .btn-yes { background-color: #d93025; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    .btn-no { background-color: #e0e0e0; color: #333333; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }    .msg-wrapper { display: flex; width: 100%; margin-bottom: 12px; }
+    .btn-no { background-color: #e0e0e0; color: #333333; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    .msg-wrapper { display: flex; width: 100%; margin-bottom: 12px; }
     .msg-wrapper.my-msg { justify-content: flex-end; }
     .msg-wrapper.other-msg { justify-content: flex-start; }
-    .msg-container { padding: 10px 12px; border-radius: 8px; max-width: 80%; word-wrap: break-word; position: relative; color: #333333; display: flex; gap: 10px; align-items: flex-start; }
-    .msg-content-block { flex: 1; display: flex; flex-direction: column; }
-    .my-msg .msg-container { flex-direction: row-reverse; border-right: 4px solid; border-radius: 8px 8px 0px 8px; }
+    .msg-container { padding: 10px 14px; border-radius: 8px; max-width: 75%; word-wrap: break-word; position: relative; color: #333333; display: flex; flex-direction: column; }
+    .my-msg .msg-container { border-right: 4px solid; border-radius: 8px 8px 0px 8px; }
     .other-msg .msg-container { border-left: 4px solid; border-radius: 8px 8px 8px 0px; }
     
     .theme-red { background-color: #ffeae8; border-color: #ef4444 !important; }
@@ -86,9 +87,9 @@
     .theme-blue { background-color: #f1f9fe; border-color: #78c5f1 !important; }
     .theme-purple { background-color: #f3e8ff; border-color: #a855f7 !important; }
     
-    .msg-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 15px; }
-    .username { font-weight: bold; font-size: 0.85em; color: #333333; }
-    .timestamp { font-size: 0.75em; color: #666666; display: flex; align-items: center; }
+    .msg-meta { display: flex; align-items: center; margin-bottom: 4px; gap: 10px; width: 100%; }
+    .username-container { display: flex; align-items: center; gap: 6px; font-weight: bold; font-size: 0.88em; }
+    .timestamp { font-size: 0.75em; color: #666666; display: flex; align-items: center; margin-left: auto; }
     #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: transparent; min-height: 22px; }
     body.dark-mode #typing-indicator { color: #e0e0e0; }
 
@@ -96,47 +97,22 @@
       background: #fff9db; padding: 10px 15px; border-bottom: 1px solid #f5e0a3; font-size: 0.85em; 
       display: flex; justify-content: space-between; align-items: center; color: #665200; font-weight: 500;
     }
-    .pin-action-btn { background: none; border: none; cursor: pointer; font-size: 0.9em; padding: 2px 6px; margin-left: 8px; opacity: 0; transition: opacity 0.2s; }
+    .pin-action-btn { background: none; border: none; cursor: pointer; font-size: 0.9em; padding: 2px 6px; opacity: 0; transition: opacity 0.2s; }
     .msg-wrapper:hover .pin-action-btn { opacity: 0.7; }
     .pin-action-btn:hover { opacity: 1 !important; }
     .chat-time-divider { text-align: center; font-size: 0.75em; color: #888888; margin: 15px 0 8px 0; font-weight: bold; letter-spacing: 0.5px; }
     body.dark-mode .chat-time-divider { color: #aaaaaa; }
-    .avatar-img-container { position: relative; display: inline-block; flex-shrink: 0; }
-    .avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #e0e0e0; }
-    .msg-status-dot { position: absolute; bottom: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #ffffff; background-color: #94a3b8; transition: background-color 0.3s, box-shadow 0.3s; }
-    body.dark-mode .msg-status-dot { border-color: #1e1e1e; }
-    .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px rgba(34, 197, 94, 0.6); }
+    /* Clean Inline Status Tracking Indicators */
+    .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
+    .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
 
-    /* Interactive Multicolor Monogram Picker Thumbnails */
-    .avatar-option-dot {
-      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-      border: 2px solid transparent; transition: transform 0.1s, border-color 0.1s; flex-shrink: 0;
-    }
-    .avatar-option-dot:hover { transform: scale(1.1); }
-    .avatar-option-dot.selected { border-color: #008080; transform: scale(1.15); }
-
-    .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 8px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
+    .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
     body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
     .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; }
     .poll-option-btn { background: #f1f9fe; border: 1px solid #78c5f1; border-radius: 6px; padding: 6px 10px; width: 100%; text-align: left; margin-bottom: 6px; font-size: 0.85em; cursor: pointer; display: flex; justify-content: space-between; transition: background 0.2s; color: #333333; }
     .poll-option-btn:hover { background: #dcf2fe; }
     body.dark-mode .poll-option-btn { background: #222222; border-color: #444444; color: #ffffff; }
     body.dark-mode .poll-option-btn:hover { background: #1a1a1a; }
-    .controls-area { border-top: 1px solid #e0e0e0; background: #ffffff; padding: 12px 15px; transition: background 0.3s; display: flex; flex-direction: column; gap: 8px; }
-    body.dark-mode .controls-area { background: #1a1a1a; border-top-color: #333333; }
-    .emoji-row { display: flex; gap: 12px; padding-left: 5px; margin-bottom: 4px; }
-    .emoji-option { font-size: 1.3em; cursor: pointer; user-select: none; transition: transform 0.1s; }
-    .emoji-option:hover { transform: scale(1.2); }
-    
-    .input-container-row { display: flex; flex-direction: column; width: 100%; }
-    .input-area { display: flex; width: 100%; }
-    #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; transition: background 0.3s, color 0.3s; }
-    body.dark-mode #message-input { background-color: #333333; color: #ffffff; border: 1px solid #444444; }
-    #message-input:focus { border-color: #78c5f1; }
-    #send-btn { background-color: #78c5f1; color: #333333; border: none; padding: 0 20px; margin-left: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    #send-btn:hover { background-color: #5bb3e5; }
-    .char-counter { font-size: 0.7em; color: #888888; text-align: right; margin-top: 4px; padding-right: 5px; }
-    body.dark-mode .char-counter { color: #aaaaaa; }
 
     #utility-sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; border-left: 2px solid #e0e0e0; z-index: 1000; box-shadow: -4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 20px; }
     body.dark-mode #utility-sidebar { background: #252525; border-left-color: #383838; color: #ffffff; }
@@ -145,27 +121,29 @@
     body.dark-mode .sidebar-header { border-bottom-color: #383838; }
     .sidebar-title { font-weight: bold; font-size: 1.1em; color: #008080; }
     .sidebar-close-btn { background: none; border: none; font-size: 1.3em; cursor: pointer; color: #888; }
-    .sidebar-section { margin-bottom: 20px; }
+    .sidebar-section { margin-bottom: 25px; }
     .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
-    .avatar-grid { display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 6px 0; scrollbar-width: none; width: 100%; }
-    .avatar-grid::-webkit-scrollbar { display: none; }
-    
-    .theme-picker { display: flex; gap: 6px; align-items: center; }
-    .theme-label { font-size: 0.75em; color: #777777; font-weight: bold; margin-right: 2px; }
-    body.dark-mode .theme-label { color: #bbbbbb; }
-    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.2); transition: transform 0.1s; }
-    .color-dot:hover { transform: scale(1.2); }
-    .dot-red { background-color: #ef4444; } .dot-orange { background-color: #f97316; } .dot-yellow { background-color: #eab308; } .dot-green { background-color: #5bb335; } .dot-cyan { background-color: #06b6d4; } .dot-blue { background-color: #78c5f1; } .dot-purple { background-color: #a855f7; }
+    /* Clean Inline Status Tracking Indicators */
+    .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
+    .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
 
-    .audio-switch-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; }
-    .sidebar-arcade-btn { background: #f97316; color: white; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9em; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .sidebar-arcade-btn:hover { background: #ea580c; }
-    #game-widget-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-    #game-popup-window { flex-direction: column; background: #222; border: 3px solid #f97316; border-radius: 8px; overflow: hidden; }
-    .game-header-bar { background: #f97316; color: white; padding: 6px 12px; font-weight: bold; font-size: 0.85em; display: flex; justify-content: space-between; }
-    #game-canvas { background: #70c5ce; display: block; cursor: pointer; outline: none; }
-  </style>
-</head>
+    .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
+    body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
+    .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; }
+    .poll-option-btn { background: #f1f9fe; border: 1px solid #78c5f1; border-radius: 6px; padding: 6px 10px; width: 100%; text-align: left; margin-bottom: 6px; font-size: 0.85em; cursor: pointer; display: flex; justify-content: space-between; transition: background 0.2s; color: #333333; }
+    .poll-option-btn:hover { background: #dcf2fe; }
+    body.dark-mode .poll-option-btn { background: #222222; border-color: #444444; color: #ffffff; }
+    body.dark-mode .poll-option-btn:hover { background: #1a1a1a; }
+
+    #utility-sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; border-left: 2px solid #e0e0e0; z-index: 1000; box-shadow: -4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 20px; }
+    body.dark-mode #utility-sidebar { background: #252525; border-left-color: #383838; color: #ffffff; }
+    #utility-sidebar.open { right: 0; }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 15px; }
+    body.dark-mode .sidebar-header { border-bottom-color: #383838; }
+    .sidebar-title { font-weight: bold; font-size: 1.1em; color: #008080; }
+    .sidebar-close-btn { background: none; border: none; font-size: 1.3em; cursor: pointer; color: #888; }
+    .sidebar-section { margin-bottom: 25px; }
+    .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
 <body>
   <div class="header">
     <div class="header-title">Media Club Chat!</div>
@@ -175,7 +153,7 @@
     </div>
   </div>
 
-  <!-- Screen 1: Passcode Verification Entry Page -->
+  <!-- Screen 1: Passcode Entry Gate Page -->
   <div id="lock-screen">
     <div class="lock-card">
       <p>Enter your personal 4-digit Join Code:</p>
@@ -208,7 +186,7 @@
     <div id="chat-box"></div>
     <div id="typing-indicator"></div>
 
-    <!-- Main Footer Dashboard Panel with Original Emojis Restored -->
+    <!-- Quick-Write Field with Original Quick-Tap Emojis Row -->
     <div class="controls-area">
       <div class="emoji-row">
         <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
@@ -226,28 +204,11 @@
       </div>
     </div>
   </div>
-  <!-- Collapsible Tool Configuration Drawer Panel -->
+  <!-- Simplified Config Dashboard Sidebar Drawer -->
   <div id="utility-sidebar">
     <div class="sidebar-header">
       <span class="sidebar-title">⚙️ Club Settings</span>
       <button class="sidebar-close-btn" onclick="toggleSidebarDrawer()">✕</button>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-section-title">Your Monogram Color Vibe</div>
-      <!-- 10 Unique Color Profiles dynamically mapped into Monograms -->
-      <div class="avatar-grid" id="avatar-picker-row">
-        <div class="avatar-option-dot" data-color="78c5f1" style="background:#78c5f1;" title="Sky Blue"></div>
-        <div class="avatar-option-dot" data-color="ef4444" style="background:#ef4444;" title="Crimson"></div>
-        <div class="avatar-option-dot" data-color="f97316" style="background:#f97316;" title="Orange"></div>
-        <div class="avatar-option-dot" data-color="eab308" style="background:#eab308;" title="Amber Yellow"></div>
-        <div class="avatar-option-dot" data-color="5bb335" style="background:#5bb335;" title="Forest Green"></div>
-        <div class="avatar-option-dot" data-color="06b6d4" style="background:#06b6d4;" title="Cyan Teal"></div>
-        <div class="avatar-option-dot" data-color="a855f7" style="background:#a855f7;" title="Purple"></div>
-        <div class="avatar-option-dot" data-color="ec4899" style="background:#ec4899;" title="Rose Pink"></div>
-        <div class="avatar-option-dot" data-color="14b8a6" style="background:#14b8a6;" title="Teal Green"></div>
-        <div class="avatar-option-dot" data-color="64748b" style="background:#64748b;" title="Slate Gray"></div>
-      </div>
     </div>
 
     <div class="sidebar-section">
@@ -277,7 +238,7 @@
     </div>
   </div>
 
-  <!-- Re-centered Game Widget Pop-up Container -->
+  <!-- Re-centered birdy JUMP! Arcade Popup Container -->
   <div id="game-widget-container">
     <div id="game-popup-window" style="display: flex;">
       <div class="game-header-bar">
@@ -292,6 +253,12 @@
     const MEMBER_DB = {
       "1111": "Abi", "1213": "Layla", "1321": "Ezra",
       "1323": "Henry", "1267": "Elena", "1929": "Travis"
+    };
+
+    // Maps custom static signature colors for user labels to stand out cleanly
+    const MEMBER_COLORS = {
+      "Abi": "#2563eb", "Layla": "#db2777", "Ezra": "#7c3aed",
+      "Henry": "#ea580c", "Elena": "#0d9488", "Travis": "#475569"
     };
 
     let currentUsername = "";
@@ -328,26 +295,16 @@
       counter.innerText = `${input.value.length} / 150 characters`;
     }
 
-    // Securely generates custom vector initials monograms based on background selection choices
-    function getAvatarUrl(username, hexColor) {
-      const firstLetter = username ? username.trim().charAt(0).toUpperCase() : 'M';
-      const bg = hexColor || '78c5f1';
-      return `https://dicebear.com{firstLetter}&backgroundColor=${bg}&chars=1&fontSize=45&bold=true`;
-    }
-
     function verifyMemberPin() {
       const pin = document.getElementById('pin-input').value.trim();
       const error = document.getElementById('error-msg');
       if (MEMBER_DB.hasOwnProperty(pin)) {
         currentUsername = MEMBER_DB[pin];
         if (!localStorage.getItem(`theme_${currentUsername}`)) localStorage.setItem(`theme_${currentUsername}`, 'blue');
-        // Fallback placeholder defaults safely to sky blue hex configuration
-        if (!localStorage.getItem(`avatarColor_${currentUsername}`)) localStorage.setItem(`avatarColor_${currentUsername}`, '78c5f1');
         
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('chat-screen').style.display = 'flex';
         
-        setupAvatarPicker();
         renderPinnedBanner();
         loadAudioStatePreference();
         startPresenceEngine();
@@ -357,20 +314,6 @@
         document.getElementById('pin-input').value = '';
       }
     }
-    function setupAvatarPicker() {
-      const activeColor = localStorage.getItem(`avatarColor_${currentUsername}`) || '78c5f1';
-      const options = document.querySelectorAll('.avatar-option-dot');
-      options.forEach(opt => {
-        const color = opt.getAttribute('data-color');
-        opt.classList.toggle('selected', color === activeColor);
-        opt.onclick = function() {
-          localStorage.setItem(`avatarColor_${currentUsername}`, color);
-          setupAvatarPicker();
-          loadLocalMessages();
-        };
-      });
-    }
-
     function changeMyTheme(colorName) {
       if (!currentUsername) return;
       localStorage.setItem(`theme_${currentUsername}`, colorName);
@@ -417,18 +360,18 @@
       const now = new Date();
       const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
-      const myColor = localStorage.getItem(`avatarColor_${currentUsername}`) || '78c5f1';
       const timestampMs = Date.now();
+      
       let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
 
       if (rawText.startsWith('/poll ')) {
         const parts = rawText.substring(6).split('|').map(p => p.trim());
         if (parts.length >= 2) {
           const optionsArray = parts.slice(1).map(opt => ({ text: opt, votes: [] }));
-          messages.push({ id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: parts, options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme, avatarColor: myColor });
+          messages.push({ id: 'poll_' + timestampMs, name: currentUsername, isPoll: true, question: parts, options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme });
         }
       } else {
-        messages.push({ id: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme, avatarColor: myColor });
+        messages.push({ id: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme });
       }
 
       if (messages.length > 50) messages.shift();
@@ -459,9 +402,10 @@
       messages.forEach((msg) => {
         if (msg.timestamp && lastTimestamp && (msg.timestamp - lastTimestamp > 15 * 60 * 1000)) { const divider = document.createElement('div'); divider.className = 'chat-time-divider'; divider.textContent = `— ${msg.time} —`; chatBox.appendChild(divider); }
         if (msg.timestamp) lastTimestamp = msg.timestamp;
-        const isMe = (msg.name === currentUsername); const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue'); const activeHexColor = isMe ? (localStorage.getItem(`avatarColor_${currentUsername}`) || '78c5f1') : (msg.avatarColor || '78c5f1'); const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`; const displayName = isMe ? 'You' : escapeHtml(msg.name);
+        const isMe = (msg.name === currentUsername); const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue'); const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`; const displayName = isMe ? 'You' : escapeHtml(msg.name);
+        const nameColor = MEMBER_COLORS[msg.name] || '#333333';
         let bubbleContentHtml = msg.isPoll ? `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${msg.options.map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.id}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${o.votes.length}</strong></button>`).join('')}</div></div>` : `<div class="text">${escapeHtml(msg.text)}</div>`;
-        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="avatar-img-container"><img src="${getAvatarUrl(msg.name, activeHexColor)}" class="avatar-img" alt="pic"><div class="msg-status-dot status-user-${msg.name}"></div></div><div class="msg-content-block"><div class="msg-meta"><span class="username">${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.isPoll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}</div></div>`;
+        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.isPoll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}</div></div>`;
         chatBox.appendChild(wrapper);
       });
       chatBox.scrollTop = chatBox.scrollHeight; updateOnlineStatusUI();
@@ -474,10 +418,10 @@
     function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
     function closeClearModal() { document.getElementById('confirm-overlay').style.display = 'none'; }
     function executeClearHistory() { localStorage.removeItem('mediaClubMessages'); closeClearModal(); loadLocalMessages(); }
-    function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/col/g, "&lt;").replace(/>/g, "&gt;"); }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === 'mediaClubMessages' || e.key.startsWith('theme_') || e.key.startsWith('avatarColor_')) { loadLocalMessages(); const audioSetting = localStorage.getItem(`audioAlerts_${currentUsername}`); if (e.key === 'mediaClubMessages' && audioSetting !== 'disabled' && document.hidden) { NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{}); } }
+      if (e.key === 'mediaClubMessages' || e.key.startsWith('theme_')) { loadLocalMessages(); const audioSetting = localStorage.getItem(`audioAlerts_${currentUsername}`); if (e.key === 'mediaClubMessages' && audioSetting !== 'disabled' && document.hidden) { NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{}); } }
       if (e.key === 'mediaClubPinned') { renderPinnedBanner(); } if (e.key === 'mediaClubPresence') { updateOnlineStatusUI(); } if (e.key === 'mediaClubTyping') { checkTypingIndicator(); }
       if (e.key === 'mediaClubDarkMode') { if (e.newValue === 'enabled') { document.body.classList.add('dark-mode'); } else { document.body.classList.remove('dark-mode'); } }
     });
@@ -486,16 +430,15 @@
     document.getElementById('pin-input').addEventListener("keyup", (e) => { if (e.key === "Enter") verifyMemberPin(); });
     document.getElementById('message-input').addEventListener("keyup", (e) => { if (e.key === "Enter") { sendMessage(); } else { handleTypingState(); } });
 
-    /* Arcade Engine Logic with Unified Controller Listeners */
+    /* Arcade Engine Logic */
     const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d');
     let gameLoopId = null, birdY = 150, birdVelocity = 0, birdGravity = 0.4, birdJump = -5.5, pipes = [], score = 0, gameActive = false;
     function toggleGameWindow() { const win = document.getElementById('game-widget-container'); if (win.style.display === 'flex') { win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; } else { win.style.display = 'flex'; canvas.focus(); resetGameEngine(); } }
     function resetGameEngine() { birdY = 130; birdVelocity = 0; score = 0; pipes = [{ x: canvas.width, topHeight: 80, bottomY: 180 }]; gameActive = true; if (gameLoopId) cancelAnimationFrame(gameLoopId); runArcadeLoop(); }
     
-    // Multi-Input Action Listener
     function triggerJumpOrRestart(e) {
       if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
-      if (e.type === 'keydown') e.preventDefault(); // Lock screen jumping scrolling
+      if (e.type === 'keydown') e.preventDefault();
       if (!gameActive) { resetGameEngine(); return; }
       birdVelocity = birdJump;
     }
@@ -507,6 +450,3 @@
   </script>
 </body>
 </html>
-
-
-    
