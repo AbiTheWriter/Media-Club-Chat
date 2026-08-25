@@ -17,8 +17,6 @@
       padding: 15px; font-weight: bold; font-size: 1.2em;
       text-align: center; border-bottom: 2px solid #e0e0e0;
     }
-    
-    /* Lock Screen Layer */
     #lock-screen {
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
@@ -39,53 +37,69 @@
     }
     #unlock-btn:hover { opacity: 0.9; }
     #error-msg { color: #d93025; font-size: 0.9em; margin-top: 10px; min-height: 20px; }
-
-    /* Main Chat Area */
     #chat-screen { display: none; flex-direction: column; flex: 1; overflow: hidden; position: relative; }
-    #chat-box { flex: 1; overflow-y: auto; padding: 15px; background-color: #ffffff; }
-    
-    /* Utilities Container for Clear Button */
-    .chat-utilities { display: flex; justify-content: flex-end; padding-bottom: 10px; }
+    #chat-box { flex: 1; overflow-y: auto; padding: 15px; background-color: #ffffff; display: flex; flex-direction: column; }
+    .chat-utilities { display: flex; justify-content: flex-end; padding-bottom: 10px; width: 100%; }
     .clear-btn {
-      background: none; border: none; color: #d93025; font-weight: 6px;
+      background: none; border: none; color: #d93025; font-weight: bold;
       font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px;
     }
     .clear-btn:hover { background-color: #fce8e6; }
-
-    .msg-container {
-      margin-bottom: 12px; padding: 8px 12px; border-radius: 8px;
-      background-color: #f1f9fe; border-left: 4px solid #008080;
-      max-width: 80%; word-wrap: break-word; position: relative;
+    
+    #confirm-overlay {
+      display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 10;
     }
-    .msg-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
-    .username { font-weight: bold; font-size: 0.85em; color: #333333; margin-right: 15px; }
+    .confirm-box { background: white; padding: 20px; border-radius: 8px; text-align: center; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .confirm-box p { margin: 0 0 15px 0; font-size: 0.95em; font-weight: bold; }
+    .confirm-buttons { display: flex; gap: 10px; justify-content: center; }
+    .btn-yes { background-color: #d93025; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-no { background-color: #e0e0e0; color: #333333; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+
+    .msg-wrapper { display: flex; width: 100%; margin-bottom: 12px; }
+    .msg-wrapper.my-msg { justify-content: flex-end; }
+    .msg-wrapper.other-msg { justify-content: flex-start; }
+    .msg-container { padding: 8px 12px; border-radius: 8px; max-width: 80%; word-wrap: break-word; position: relative; }
+    .my-msg .msg-container { border-right: 4px solid; border-radius: 8px 8px 0px 8px; }
+    .other-msg .msg-container { border-left: 4px solid; border-radius: 8px 8px 8px 0px; }
+    
+    .theme-red { background-color: #ffeae8; border-color: #ef4444 !important; }
+    .theme-orange { background-color: #ffedd5; border-color: #f97316 !important; }
+    .theme-yellow { background-color: #fef9c3; border-color: #eab308 !important; }
+    .theme-green { background-color: #dcfce7; border-color: #5bb335 !important; }
+    .theme-cyan { background-color: #ecfeff; border-color: #06b6d4 !important; }
+    .theme-blue { background-color: #f1f9fe; border-color: #78c5f1 !important; }
+    .theme-purple { background-color: #f3e8ff; border-color: #a855f7 !important; }
+    
+    .msg-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; gap: 15px; }
+    .username { font-weight: bold; font-size: 0.85em; color: #333333; }
     .timestamp { font-size: 0.75em; color: #777777; }
     .text { font-size: 0.95em; color: #333333; }
-    
-    /* Interface Inputs Container */
+    #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: #ffffff; min-height: 22px; }
     .controls-area { display: flex; flex-direction: column; border-top: 1px solid #e0e0e0; background: #ffffff; }
-    
-    /* Emoji Panel Row */
-    .emoji-row { display: flex; padding: 8px 15px 0 15px; gap: 12px; }
+    .config-panel { display: flex; justify-content: space-between; align-items: center; padding: 8px 15px 0 15px; }
+    .emoji-row { display: flex; gap: 12px; }
     .emoji-option { font-size: 1.3em; cursor: pointer; user-select: none; transition: transform 0.1s; }
     .emoji-option:hover { transform: scale(1.2); }
-
+    .theme-picker { display: flex; gap: 6px; align-items: center; }
+    .theme-label { font-size: 0.75em; color: #777777; font-weight: bold; margin-right: 2px; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.1); transition: transform 0.1s; }
+    .color-dot:hover { transform: scale(1.2); }
+    .dot-red { background-color: #ef4444; }
+    .dot-orange { background-color: #f97316; }
+    .dot-yellow { background-color: #eab308; }
+    .dot-green { background-color: #5bb335; }
+    .dot-cyan { background-color: #06b6d4; }
+    .dot-blue { background-color: #78c5f1; }
+    .dot-purple { background-color: #a855f7; }
     .input-area { display: flex; padding: 10px 15px 15px 15px; background: #ffffff; }
-    #message-input {
-      flex: 1; padding: 12px; border: 1px solid #e0e0e0;
-      border-radius: 6px; outline: none; background-color: #ffffff; color: #333333;
-    }
+    #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; }
     #message-input:focus { border-color: #78c5f1; }
-    #send-btn {
-      background-color: #78c5f1; color: #333333; border: none;
-      padding: 0 20px; margin-left: 10px; border-radius: 6px;
-      font-weight: bold; cursor: pointer;
-    }
+    #send-btn { background-color: #78c5f1; color: #333333; border: none; padding: 0 20px; margin-left: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     #send-btn:hover { background-color: #5bb3e5; }
   </style>
 </head>
 <body>
-
   <div class="header">Media Club Chat!</div>
 
   <!-- Screen 1: Passcode Entry Screen -->
@@ -100,16 +114,40 @@
 
   <!-- Screen 2: Active Chat Screen -->
   <div id="chat-screen">
+    <!-- Safe Custom Clear Overlay (Works Everywhere Without Server Blocks) -->
+    <div id="confirm-overlay">
+      <div class="confirm-box">
+        <p>Delete all chat history? This cannot be undone.</p>
+        <div class="confirm-buttons">
+          <button class="btn-yes" onclick="executeClearHistory()">Yes, Clear</button>
+          <button class="btn-no" onclick="closeClearModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
     <div id="chat-box"></div>
-    
+    <div id="typing-indicator"></div>
+
     <div class="controls-area">
-      <!-- Fast Texting Emoji Shortcut Row -->
-      <div class="emoji-row">
-        <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
-        <span class="emoji-option" onclick="insertEmoji('❤️')">❤️</span>
-        <span class="emoji-option" onclick="insertEmoji('😂')">😂</span>
-        <span class="emoji-option" onclick="insertEmoji('😮')">😮</span>
-        <span class="emoji-option" onclick="insertEmoji('😢')">😢</span>
+      <div class="config-panel">
+        <div class="emoji-row">
+          <span class="emoji-option" onclick="insertEmoji('👍')">👍</span>
+          <span class="emoji-option" onclick="insertEmoji('❤️')">❤️</span>
+          <span class="emoji-option" onclick="insertEmoji('😂')">😂</span>
+          <span class="emoji-option" onclick="insertEmoji('😮')">😮</span>
+          <span class="emoji-option" onclick="insertEmoji('😢')">😢</span>
+        </div>
+
+        <div class="theme-picker">
+          <span class="theme-label">Theme:</span>
+          <div class="color-dot dot-red" onclick="changeMyTheme('red')" title="Red Theme"></div>
+          <div class="color-dot dot-orange" onclick="changeMyTheme('orange')" title="Orange Theme"></div>
+          <div class="color-dot dot-yellow" onclick="changeMyTheme('yellow')" title="Yellow Theme"></div>
+          <div class="color-dot dot-green" onclick="changeMyTheme('green')" title="Green Theme"></div>
+          <div class="color-dot dot-cyan" onclick="changeMyTheme('cyan')" title="Cyan Theme"></div>
+          <div class="color-dot dot-blue" onclick="changeMyTheme('blue')" title="Blue Theme"></div>
+          <div class="color-dot dot-purple" onclick="changeMyTheme('purple')" title="Purple Theme"></div>
+        </div>
       </div>
       
       <div class="input-area">
@@ -118,27 +156,23 @@
       </div>
     </div>
   </div>
-
   <script>
-    // Personal Club Member Codes Database Object
     const MEMBER_DB = {
-      "1111": "Abi",
-      "1213": "Layla",
-      "1321": "Ezra",
-      "1323": "Henry",
-      "1267": "Elena",
-      "1929": "Travis"
+      "1111": "Abi", "1213": "Layla", "1321": "Ezra",
+      "1323": "Henry", "1267": "Elena", "1929": "Travis"
     };
 
     let currentUsername = "";
+    let typingTimeout = null;
 
-    // Verification Step matching specific profile rows
     function verifyMemberPin() {
       const pin = document.getElementById('pin-input').value.trim();
       const error = document.getElementById('error-msg');
-      
       if (MEMBER_DB.hasOwnProperty(pin)) {
-        currentUsername = MEMBER_DB[pin]; // Auto-sets username based on code match
+        currentUsername = MEMBER_DB[pin];
+        if (!localStorage.getItem(`theme_${currentUsername}`)) {
+          localStorage.setItem(`theme_${currentUsername}`, 'blue');
+        }
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('chat-screen').style.display = 'flex';
         loadLocalMessages();
@@ -148,100 +182,108 @@
       }
     }
 
-    // Save Message locally to browser
+    function changeMyTheme(colorName) {
+      if (!currentUsername) return;
+      localStorage.setItem(`theme_${currentUsername}`, colorName);
+      loadLocalMessages();
+    }
+
     function sendMessage() {
       const input = document.getElementById('message-input');
       const text = input.value.trim();
       if (text === '') return;
 
-      // Create a formatted human-readable local timestamp
+      localStorage.removeItem('mediaClubTyping');
       const now = new Date();
       const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
 
-      // Get existing messages or initialize empty array
       let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
-      
-      // Add the new message object with timestamp field included
-      messages.push({
-        name: currentUsername,
-        text: text,
-        time: timeString
-      });
-
-      // Keep only the last 50 messages to prevent lagging
-      if (messages.length > 50) {
-        messages.shift();
-      }
-
-      // Save back to storage
+      messages.push({ name: currentUsername, text: text, time: timeString, theme: myTheme });
+      if (messages.length > 50) { messages.shift(); }
       localStorage.setItem('mediaClubMessages', JSON.stringify(messages));
-      
       input.value = '';
-      loadLocalMessages(); // Refresh chat box layout view
+      loadLocalMessages();
     }
 
-    // Pull messages from browser memory and display them
     function loadLocalMessages() {
       const chatBox = document.getElementById('chat-box');
       let messages = JSON.parse(localStorage.getItem('mediaClubMessages')) || [];
-      
       chatBox.innerHTML = '';
       
-      // Inject utility wrapper containing clean system button options if log exists
       if (messages.length > 0) {
         const utilDiv = document.createElement('div');
         utilDiv.className = 'chat-utilities';
-        utilDiv.innerHTML = `<button class="clear-btn" onclick="clearChatHistory()">Clear Chat History</button>`;
+        utilDiv.innerHTML = `<button class="clear-btn" onclick="openClearModal()">Clear Chat History</button>`;
         chatBox.appendChild(utilDiv);
       }
       
       messages.forEach((msg) => {
-        const div = document.createElement('div');
-        div.className = 'msg-container';
-        div.innerHTML = `
-          <div class="msg-meta">
-            <span class="username">${escapeHtml(msg.name)}</span>
-            <span class="timestamp">${msg.time || ''}</span>
+        const isMe = (msg.name === currentUsername);
+        const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue');
+        const wrapper = document.createElement('div');
+        wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`;
+        wrapper.innerHTML = `
+          <div class="msg-container theme-${activeTheme}">
+            <div class="msg-meta">
+              <span class="username">${escapeHtml(msg.name)}</span>
+              <span class="timestamp">${msg.time || ''}</span>
+            </div>
+            <div class="text">${escapeHtml(msg.text)}</div>
           </div>
-          <div class="text">${escapeHtml(msg.text)}</div>
         `;
-        chatBox.appendChild(div);
+        chatBox.appendChild(wrapper);
       });
-      
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    // Help insert selected shortcuts directly into input forms
+    function handleTypingEvent() {
+      if (!currentUsername) return;
+      localStorage.setItem('mediaClubTyping', JSON.stringify({ name: currentUsername, timestamp: Date.now() }));
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => { localStorage.removeItem('mediaClubTyping'); }, 1500);
+    }
+
+    function checkTypingIndicator() {
+      const indicator = document.getElementById('typing-indicator');
+      const typingData = JSON.parse(localStorage.getItem('mediaClubTyping'));
+      if (typingData && typingData.name !== currentUsername && (Date.now() - typingData.timestamp < 2000)) {
+        indicator.innerText = `${typingData.name} is typing...`;
+      } else {
+        indicator.innerText = '';
+      }
+    }
+
     function insertEmoji(emoji) {
       const input = document.getElementById('message-input');
       input.value += emoji;
       input.focus();
+      handleTypingEvent();
     }
 
-    // Safely clears the chat history after validation confirmation prompts
-    function clearChatHistory() {
-      if (confirm("Are you sure you want to delete all chat history? This cannot be undone.")) {
-        localStorage.removeItem('mediaClubMessages');
-        loadLocalMessages();
-      }
+    function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
+    function closeClearModal() { document.getElementById('confirm-overlay').style.display = 'none'; }
+    function executeClearHistory() {
+      localStorage.removeItem('mediaClubMessages');
+      localStorage.removeItem('mediaClubTyping');
+      closeClearModal();
+      loadLocalMessages();
     }
 
-    // Instantly catch incoming storage updates from other opened tabs/windows
     window.addEventListener('storage', (e) => {
-      if (e.key === 'mediaClubMessages') {
-        loadLocalMessages();
-      }
+      if (e.key === 'mediaClubMessages' || e.key.startsWith('theme_')) { loadLocalMessages(); }
+      if (e.key === 'mediaClubTyping') { checkTypingIndicator(); }
     });
 
-    // Keyboard action hooks for quick enter submissions
+    setInterval(checkTypingIndicator, 500);
     document.getElementById('pin-input').addEventListener("keyup", (e) => { if (e.key === "Enter") verifyMemberPin(); });
-    document.getElementById('message-input').addEventListener("keyup", (e) => { if (e.key === "Enter") sendMessage(); });
+    
+    const msgInput = document.getElementById('message-input');
+    msgInput.addEventListener("keyup", (e) => { if (e.key === "Enter") { sendMessage(); } else { handleTypingEvent(); } });
 
-    // Escape character node maps to block injection exploits
     function escapeHtml(text) {
       return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
 </body>
 </html>
-
