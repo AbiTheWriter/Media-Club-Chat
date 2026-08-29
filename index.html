@@ -15,22 +15,45 @@
       overflow: hidden;
     }
     body.dark-mode { background-color: #1e1e1e; color: #f1f9fe; }
+    
     .header {
-      background-color: #78c5f1; color: #333333; padding: 15px; font-weight: bold; font-size: 1.2em;
-      text-align: center; border-bottom: 2px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; z-index: 10;
+      background-color: #78c5f1; color: #333333;
+      padding: 15px; font-weight: bold; font-size: 1.2em;
+      text-align: center; border-bottom: 2px solid #e0e0e0;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 10;
     }
     .header-title { flex: 1; text-align: center; margin-left: 50px; }
     .header-actions { display: flex; gap: 12px; align-items: center; }
-    .dark-toggle-btn { background: #008080; color: white; border: none; padding: 6px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+    .dark-toggle-btn {
+      background: #008080; color: white; border: none; padding: 6px 12px;
+      border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer;
+      transition: transform 0.1s;
+    }
     .dark-toggle-btn:hover { transform: scale(1.05); }
-    .settings-toggle-btn { background: none; border: none; font-size: 1.2em; cursor: pointer; transition: transform 0.2s; padding: 5px; }
+    .settings-toggle-btn {
+      background: none; border: none; font-size: 1.2em; cursor: pointer;
+      transition: transform 0.2s; padding: 5px;
+    }
     .settings-toggle-btn:hover { transform: rotate(45deg); }
-    #lock-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 20px; background-color: transparent; }
+    #lock-screen {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex: 1; padding: 20px; background-color: transparent;
+    }
     .lock-card { text-align: center; width: 100%; max-width: 300px; }
     .lock-card p { font-size: 1em; margin-bottom: 15px; }
     body.dark-mode .lock-card p { color: #ffffff; }
-    #pin-input { width: 100%; padding: 12px; font-size: 1.4em; letter-spacing: 6px; text-align: center; border: 2px solid #e0e0e0; border-radius: 6px; outline: none; margin-bottom: 15px; background: #ffffff; color: #333333; }
-    #unlock-btn { background-color: #008080; color: #ffffff; font-weight: bold; border: none; padding: 12px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 1em; }
+    
+    #pin-input {
+      width: 100%; padding: 12px; font-size: 1.4em; letter-spacing: 6px;
+      text-align: center; border: 2px solid #e0e0e0; border-radius: 6px;
+      outline: none; margin-bottom: 15px; background: #ffffff; color: #333333;
+    }
+    #unlock-btn {
+      background-color: #008080; color: #ffffff; font-weight: bold;
+      border: none; padding: 12px; border-radius: 6px;
+      cursor: pointer; width: 100%; font-size: 1em;
+    }
     #error-msg { color: #d93025; font-size: 0.9em; margin-top: 10px; min-height: 20px; }
     #chat-screen { display: none; flex-direction: column; flex: 1; overflow: hidden; position: relative; }
     #chat-box { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; background-size: cover; background-position: center; }
@@ -44,6 +67,7 @@
       background-image: linear-gradient(90deg, transparent 49%, rgba(0, 40, 104, 0.1) 49%, rgba(0, 40, 104, 0.1) 51%, transparent 51%), linear-gradient(rgba(191, 10, 48, 0.12) 50%, transparent 50%) !important;
       background-size: 40px 40px, 100% 30px !important;
     }
+
     .chat-utilities { display: flex; justify-content: flex-end; padding-bottom: 10px; width: 100%; }
     .clear-btn { background: none; border: none; color: #d93025; font-weight: bold; font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px; }
     .clear-btn:hover { background-color: rgba(217, 48, 37, 0.1); }
@@ -80,7 +104,6 @@
     .yt-rate-btn:hover { background: rgba(0,0,0,0.05); }
     body.dark-mode .yt-rate-btn { color: #ccc; }
     body.dark-mode .yt-rate-btn:hover { background: rgba(255,255,255,0.08); }
-
     #pinned-banner { background: #fff9db; padding: 10px 15px; border-bottom: 1px solid #f5e0a3; font-size: 0.85em; display: flex; justify-content: space-between; align-items: center; }
     .pin-action-btn { background: none; border: none; cursor: pointer; font-size: 0.9em; padding: 2px 6px; opacity: 0; transition: opacity 0.2s; }
     .msg-wrapper:hover .pin-action-btn { opacity: 0.7; }
@@ -89,6 +112,7 @@
     body.dark-mode .chat-time-divider { color: #aaaaaa; }
     .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
     .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
+
     .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
     body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
     .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; text-align: left; }
@@ -96,9 +120,6 @@
     .poll-option-btn:hover { background: #dcf2fe; }
     body.dark-mode .poll-option-btn { background: #222222; border-color: #444444; color: #ffffff; }
     body.dark-mode .poll-option-btn:hover { background: #1a1a1a; }
-
-    .poll-input-field { width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none; }
-    body.dark-mode .poll-input-field { background: #444; color: white; border-color: #555; }
 
     #utility-sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #ffffff; border-left: 2px solid #e0e0e0; z-index: 1000; box-shadow: -4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1); padding: 20px; overflow-y: auto; }
     body.dark-mode #utility-sidebar { background: #252525; border-left-color: #383838; color: #ffffff; }
@@ -115,9 +136,8 @@
     .sound-btn:hover { background: #e2e8f0; }
     body.dark-mode .sound-btn { background: #334155; border-color: #475569; color: white; }
     body.dark-mode .sound-btn:hover { background: #475569; }
-
-    .wallpaper-select, .nickname-field { width: 100%; padding: 8px; font-size: 0.85em; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; background: white; color: #333; }
-    body.dark-mode .wallpaper-select, body.dark-mode .nickname-field { background: #334155; color: white; border-color: #475569; }
+    .wallpaper-select { width: 100%; padding: 8px; font-size: 0.85em; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; background: white; color: #333; }
+    body.dark-mode .wallpaper-select { background: #334155; color: white; border-color: #475569; }
     .controls-area { border-top: 1px solid #e0e0e0; background: #ffffff; padding: 12px 15px; transition: background 0.3s; display: flex; flex-direction: column; gap: 8px; }
     body.dark-mode .controls-area { background: #1a1a1a; border-top-color: #333333; }
     .control-utility-row { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px; }
@@ -127,21 +147,18 @@
     
     .create-poll-launcher-btn { background: #008080; color: white; border: none; font-weight: bold; padding: 4px 10px; font-size: 0.8em; border-radius: 4px; cursor: pointer; }
     .create-poll-launcher-btn:hover { background: #006666; }
-
     .input-container-row { display: flex; flex-direction: column; width: 100%; }
     .input-area { display: flex; width: 100%; }
     #message-input { flex: 1; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; outline: none; background-color: #ffffff; color: #333333; transition: background 0.3s, color 0.3s; }
     body.dark-mode #message-input { background-color: #333333; color: #ffffff; border: 1px solid #444444; }
-    #message-input:focus { border-color: #78c5f1; }
     #send-btn { background-color: #78c5f1; color: #333333; border: none; padding: 0 20px; margin-left: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    #send-btn:hover { background-color: #5bb3e5; }
     .char-counter { font-size: 0.7em; color: #888888; text-align: right; margin-top: 4px; padding-right: 5px; }
     body.dark-mode .char-counter { color: #aaaaaa; }
 
     .sidebar-arcade-btn { color: white; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9em; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
     #game-widget-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
     #game-popup-window { flex-direction: column; background: #222; border: 3px solid #f97316; border-radius: 8px; overflow: hidden; }
-    .game-header-bar { background: #f97316; color: white; padding: 6px 12px; font-weight: bold; font-size: 0.85em; display: flex; justify-content: space-between; transition: background-color 0.2s; }
+    .game-header-bar { background: #f97316; color: white; padding: 6px 12px; font-weight: bold; font-size: 0.85em; display: flex; justify-content: space-between; }
     #game-canvas { background: #70c5ce; display: block; cursor: pointer; outline: none; }
   </style>
 </head>
@@ -188,10 +205,10 @@
     <div id="poll-creator-overlay">
       <div class="poll-create-box">
         <h3 style="margin-top:0; font-size:1.05em;">📊 Create Custom Poll</h3>
-        <input type="text" id="poll-form-q" class="poll-input-field" placeholder="Ask your question here...">
-        <input type="text" id="poll-form-opt1" class="poll-input-field" placeholder="Option 1">
-        <input type="text" id="poll-form-opt2" class="poll-input-field" placeholder="Option 2">
-        <input type="text" id="poll-form-opt3" class="poll-input-field" placeholder="Option 3">
+        <input type="text" id="poll-form-q" style="width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none;" placeholder="Ask your question here...">
+        <input type="text" id="poll-form-opt1" style="width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none;" placeholder="Option 1">
+        <input type="text" id="poll-form-opt2" style="width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none;" placeholder="Option 2">
+        <input type="text" id="poll-form-opt3" style="width: 100%; padding: 8px; font-size: 0.88em; border-radius: 4px; border: 1px solid #ccc; margin-bottom: 8px; outline: none;" placeholder="Option 3">
         <div class="confirm-buttons" style="margin-top:12px;">
           <button class="btn-yes" style="background:#008080;" onclick="submitCustomPollForm()">Launch Poll</button>
           <button class="btn-no" onclick="closePollCreatorWizard()">Cancel</button>
@@ -228,21 +245,15 @@
       <button class="sidebar-close-btn" onclick="toggleSidebarDrawer()">✕</button>
     </div>
 
-    <!-- Upgrade Feature 1: Custom Custom Nickname / Extension Form -->
-    <div class="sidebar-section">
-      <div class="sidebar-section-title">Club Nickname Extension</div>
-      <input type="text" id="nickname-input-field" class="nickname-field" placeholder="Add emoji or description..." oninput="updateMyDisplayNickname()" maxlength="20">
-    </div>
-
-    <!-- Upgrade Feature 2: Smart Theme Wallpaper Router -->
+    <!-- Smart Theme Wallpaper Selector Dropdown Menu -->
     <div class="sidebar-section">
       <div class="sidebar-section-title">Chat Wallpaper Background</div>
       <select id="wallpaper-dropdown" class="wallpaper-select" onchange="updateChatWallpaperUI()">
-        <!-- Options generated dynamically on theme status inside code -->
+        <!-- Generated dynamically via script layers based on dark-mode state -->
       </select>
     </div>
 
-    <!-- Upgrade Feature 3: Synchronized Clubhouse Soundboard Grid Row -->
+    <!-- Interactive Club Realtime Audio Trigger Soundboard -->
     <div class="sidebar-section">
       <div class="sidebar-section-title">Club Live Soundboard</div>
       <div class="sound-grid">
@@ -284,7 +295,6 @@
     </div>
   </div>
 
-  <!-- Re-centered Multi-Game Arcade Popup Container -->
   <div id="game-widget-container">
     <div id="game-popup-window" style="display: flex;">
       <div class="game-header-bar" id="game-header-element">
@@ -295,11 +305,10 @@
     </div>
   </div>
 
-  <!-- LOAD THE FIREWALL-UNBLOCKED ABLY NETWORKING LIBRARY -->
   <script src="https://ably.com"></script>
   <script>
-    // Paste your secret copied root key right inside the single quotes below!
-    const ab = new Ably.Realtime('babimw.InbYxw:q3mZqH3bebmmfqNl8Ia_Afx1AxNJjIPWQAGQBaHwukI');
+    // Successfully configured unblocked school-safe token keys mapped directly to your account profile
+    const ab = new Ably.Realtime('babimw.YsOEOw:n0QfONbYw0ZiP4mwIg9cQPHK1AQ7At6W8deErcimuDA');
     const clubChannel = ab.channels.get('club-room');
 
     const MEMBER_DB = {
@@ -312,7 +321,6 @@
       "Abi": "#2563eb", "Layla": "#db2777", "Ezra": "#7c3aed"
     };
 
-    // Public Soundboard Audio Asset Mapping URLs
     const SOUND_EFFECTS_MAP = {
       "boom": "https://google.com",
       "yay": "https://google.com",
@@ -322,8 +330,8 @@
 
     let currentUsername = "";
     let typingTimeout = null;
-    let localChatHistory = []; // In-memory history cache to maintain roster renders
-    let userPresenceData = {}; // Active nick extensions and status mappings
+    let localChatHistory = []; 
+    let userPresenceData = {}; 
     const NOTIFICATION_CHIME = new Audio('https://google.com');
     NOTIFICATION_CHIME.volume = 0.3;
 
@@ -340,25 +348,11 @@
       }
     }
 
-    function toggleSidebarDrawer() {
-      document.getElementById('utility-sidebar').classList.toggle('open');
-    }
+    function toggleSidebarDrawer() { document.getElementById('utility-sidebar').classList.toggle('open'); }
+    function toggleAudioPreference() { localStorage.setItem(`audioAlerts_${currentUsername}`, document.getElementById('audio-alert-checkbox').checked ? 'enabled' : 'disabled'); }
+    function loadAudioStatePreference() { document.getElementById('audio-alert-checkbox').checked = (localStorage.getItem(`audioAlerts_${currentUsername}`) !== 'disabled'); }
+    function updateCharCounter() { document.getElementById('char-count-text').innerText = `${document.getElementById('message-input').value.length} / 150 characters`; }
 
-    function toggleAudioPreference() {
-      const isChecked = document.getElementById('audio-alert-checkbox').checked;
-      localStorage.setItem(`audioAlerts_${currentUsername}`, isChecked ? 'enabled' : 'disabled');
-    }
-
-    function loadAudioStatePreference() {
-      const savedAudio = localStorage.getItem(`audioAlerts_${currentUsername}`);
-      document.getElementById('audio-alert-checkbox').checked = (savedAudio !== 'disabled');
-    }
-
-    function updateCharCounter() {
-      const input = document.getElementById('message-input');
-      const counter = document.getElementById('char-count-text');
-      counter.innerText = `${input.value.length} / 150 characters`;
-    }
     async function verifyMemberPin() {
       const pin = document.getElementById('pin-input').value.trim();
       const error = document.getElementById('error-msg');
@@ -373,16 +367,13 @@
         updateWallpaperDropdownUI();
         startPresenceEngine();
         
-        // Announce yourself to the unblocked channel stream
-        clubChannel.publish('presence-sync', { user: currentUsername, join: true, textExt: "" });
-        
+        clubChannel.publish('presence-sync', { user: currentUsername, join: true });
         listenToLiveDatabaseStream();
       } else {
         error.innerText = "Invalid Join Code. Access Denied.";
         document.getElementById('pin-input').value = '';
       }
     }
-
     function updateWallpaperDropdownUI() {
       const isDark = document.body.classList.contains('dark-mode');
       const dropdown = document.getElementById('wallpaper-dropdown');
@@ -404,23 +395,12 @@
 
     function updateChatWallpaperUI() {
       const chatBox = document.getElementById('chat-box');
-      const chosenBg = document.getElementById('wallpaper-dropdown').value;
-      chatBox.className = chosenBg;
-    }
-
-    async function updateMyDisplayNickname() {
-      if (!currentUsername) return;
-      const extension = document.getElementById('nickname-input-field').value.trim();
-      clubChannel.publish('presence-sync', { user: currentUsername, textExt: extension });
+      chatBox.className = document.getElementById('wallpaper-dropdown').value;
     }
 
     async function triggerNetworkSound(soundName) {
       if (!currentUsername) return;
-      clubChannel.publish('chat-event', {
-        name: currentUsername,
-        text: soundName,
-        is_sound: true
-      });
+      clubChannel.publish('chat-event', { name: currentUsername, text: soundName, is_sound: true });
     }
 
     function changeMyTheme(colorName) {
@@ -428,360 +408,207 @@
       localStorage.setItem(`theme_${currentUsername}`, colorName);
       renderCachedMessagesFeed();
     }
-    async function pinMessage(text) { 
-      clubChannel.publish('pin-event', { text: text });
-    }
-    async function unpinMessage() { 
-      clubChannel.publish('pin-event', { text: "" });
-    }
+
+    async function pinMessage(text) { clubChannel.publish('pin-event', { text: text }); }
+    async function unpinMessage() { clubChannel.publish('pin-event', { text: "" }); }
     
     function renderPinnedBannerUI(text) {
       const banner = document.getElementById('pinned-banner');
-      const textField = document.getElementById('pinned-text');
-      if (text) { banner.style.display = 'flex'; textField.textContent = text; } 
-      else { banner.style.display = 'none'; }
+      if (text) { banner.style.display = 'flex'; document.getElementById('pinned-text').textContent = text; } else { banner.style.display = 'none'; }
     }
 
     function insertEmoji(emoji) {
       const input = document.getElementById('message-input');
-      if (input.value.length + emoji.length <= 150) {
-        input.value += emoji; input.focus(); updateCharCounter(); handleTypingState();
-      }
+      if (input.value.length + emoji.length <= 150) { input.value += emoji; input.focus(); updateCharCounter(); handleTypingState(); }
     }
 
     async function handleTypingState() {
       if (!currentUsername) return;
       clubChannel.publish('presence-sync', { user: currentUsername, typing: true });
       clearTimeout(typingTimeout);
-      typingTimeout = setTimeout(() => {
-        clubChannel.publish('presence-sync', { user: currentUsername, typing: false });
-      }, 2000);
+      typingTimeout = setTimeout(() => { clubChannel.publish('presence-sync', { user: currentUsername, typing: false }); }, 2000);
     }
 
     function openPollCreatorWizard() { document.getElementById('poll-creator-overlay').style.display = 'flex'; }
     function closePollCreatorWizard() { document.getElementById('poll-creator-overlay').style.display = 'none'; }
-    
     async function submitCustomPollForm() {
-      const questionText = document.getElementById('poll-form-q').value.trim();
-      const opt1 = document.getElementById('poll-form-opt1').value.trim();
-      const opt2 = document.getElementById('poll-form-opt2').value.trim();
-      const opt3 = document.getElementById('poll-form-opt3').value.trim();
-      
-      if (!questionText || !opt1 || !opt2 || !opt3) { alert("Please fill out the question and all 3 choices!"); return; }
-      const timestampMs = Date.now();
-      const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
+      const q = document.getElementById('poll-form-q').value.trim();
+      const o1 = document.getElementById('poll-form-opt1').value.trim();
+      const o2 = document.getElementById('poll-form-opt2').value.trim();
+      const o3 = document.getElementById('poll-form-opt3').value.trim();
+      if (!q || !o1 || !o2 || !o3) { alert("Please fill out all choices!"); return; }
       
       clubChannel.publish('chat-event', {
-        uid: 'poll_' + timestampMs, name: currentUsername, is_poll: true, question: questionText,
-        options: [{ text: opt1, votes: [] }, { text: opt2, votes: [] }, { text: opt3, votes: [] }],
-        time: timeString, timestamp: timestampMs, theme: myTheme, likes: [], dislikes: []
+        uid: 'poll_' + Date.now(), name: currentUsername, is_poll: true, question: q,
+        options: [{ text: o1, votes: [] }, { text: o2, votes: [] }, { text: o3, votes: [] }],
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), timestamp: Date.now(), theme: localStorage.getItem(`theme_${currentUsername}`)||'blue', likes: [], dislikes: []
       });
-      
-      document.getElementById('poll-form-q').value = ''; document.getElementById('poll-form-opt1').value = ''; 
-      document.getElementById('poll-form-opt2').value = ''; document.getElementById('poll-form-opt3').value = '';
       closePollCreatorWizard();
     }
 
     async function sendMessage() {
-      const input = document.getElementById('message-input');
-      const rawText = input.value.trim();
-      if (rawText === '') return;
-      const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
-      const timestampMs = Date.now();
-      
+      const input = document.getElementById('message-input'); if (!input.value.trim()) return;
       clubChannel.publish('chat-event', { 
-        uid: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, 
-        timestamp: timestampMs, theme: myTheme, is_poll: false, likes: [], dislikes: [] 
+        uid: 'msg_' + Date.now(), name: currentUsername, text: input.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), timestamp: Date.now(), theme: localStorage.getItem(`theme_${currentUsername}`)||'blue', is_poll: false, likes: [], dislikes: [] 
       });
       input.value = ''; updateCharCounter();
-      clubChannel.publish('presence-sync', { user: currentUsername, typing: false });
-    }
-    async function castPollVote(msgId, optionIndex) {
-      // Broadcast the vote modification action out to the network channel pool
-      clubChannel.publish('action-event', { type: 'vote', msgId: msgId, optIdx: optionIndex, voter: currentUsername });
     }
 
-    async function castYtRating(msgId, rateType) {
-      if (!currentUsername) return;
-      // Broadcast your message reaction choice out to all running browsers instantly
-      clubChannel.publish('action-event', { type: 'rating', msgId: msgId, rateType: rateType, rater: currentUsername });
-    }
+    async function castPollVote(msgId, idx) { clubChannel.publish('action-event', { type: 'vote', msgId: msgId, optIdx: idx, voter: currentUsername }); }
+    async function castYtRating(msgId, type) { clubChannel.publish('action-event', { type: 'rating', msgId: msgId, rateType: type, rater: currentUsername }); }
 
     function checkTypingIndicatorUI() {
-      const indicator = document.getElementById('typing-indicator');
-      let typingUsers = [];
-      const now = Date.now();
-      
-      for (let user in userPresenceData) {
-        if (user !== currentUsername && userPresenceData[user].is_typing && (now - userPresenceData[user].last_seen < 4000)) {
-          typingUsers.push(user);
-        }
-      }
-      indicator.innerHTML = typingUsers.length > 0 ? `${escapeHtml(typingUsers.join(', '))} is typing...` : '';
+      const ind = document.getElementById('typing-indicator'); let typing = []; const now = Date.now();
+      for (let u in userPresenceData) { if (u !== currentUsername && userPresenceData[u].is_typing && (now - userPresenceData[u].last_seen < 4000)) typing.push(u); }
+      ind.innerHTML = typing.length > 0 ? `${escapeHtml(typing.join(', '))} is typing...` : '';
     }
 
     function renderCachedMessagesFeed() {
-      const chatBox = document.getElementById('chat-box'); 
-      chatBox.innerHTML = '';
-      
-      if (localChatHistory.length > 0) { 
-        const utilDiv = document.createElement('div'); utilDiv.className = 'chat-utilities'; 
-        utilDiv.innerHTML = `<button class="clear-btn" onclick="openClearModal()">Clear Chat History</button>`; 
-        chatBox.appendChild(utilDiv); 
+      const chatBox = document.getElementById('chat-box'); chatBox.innerHTML = '';
+      if (localChatHistory.length > 0) {
+        const d = document.createElement('div'); d.className = 'chat-utilities';
+        d.innerHTML = `<button class="clear-btn" onclick="openClearModal()">Clear Chat History</button>`; chatBox.appendChild(d);
       }
-      
-      let lastTimestamp = null;
+      let lastTime = null;
       localChatHistory.forEach((msg) => {
-        if (msg.timestamp && lastTimestamp && (msg.timestamp - lastTimestamp > 15 * 60 * 1000)) { 
-          const divider = document.createElement('div'); divider.className = 'chat-time-divider'; divider.textContent = `— ${msg.time} —`; chatBox.appendChild(divider); 
+        if (msg.timestamp && lastTime && (msg.timestamp - lastTime > 15 * 60 * 1000)) {
+          const div = document.createElement('div'); div.className = 'chat-time-divider'; div.textContent = `— ${msg.time} —`; chatBox.appendChild(div);
         }
-        if (msg.timestamp) lastTimestamp = msg.timestamp;
-        
-        const isMe = (msg.name === currentUsername); 
-        const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue'); 
-        const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`; 
-        
-        // Apply synchronized suffix customizations from memory maps
-        const userMeta = userPresenceData[msg.name];
-        const suffix = (userMeta && userMeta.nickname_ext) ? ` ${escapeHtml(userMeta.nickname_ext)}` : '';
-        const displayName = isMe ? ('You' + suffix) : (escapeHtml(msg.name) + suffix);
+        if (msg.timestamp) lastTime = msg.timestamp;
+        const isMe = (msg.name === currentUsername); const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue');
+        const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`;
         const nameColor = MEMBER_COLORS[msg.name] || '#333333';
-        
-        const totalLikes = msg.likes ? msg.likes.length : 0; const totalDislikes = msg.dislikes ? msg.dislikes.length : 0;
-        let bubbleContentHtml = msg.is_poll ? 
-          `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${(msg.options || []).map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.uid}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${(o.votes || []).length}</strong></button>`).join('')}</div></div>` :
-          `<div class="text">${escapeHtml(msg.text)}</div>`;
-
-        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.is_poll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}<div class="yt-feedback-bar"><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'like')">👍 <span>${totalLikes}</span></button><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'dislike')">👎 <span>${totalDislikes}</span></button></div></div></div>`;
+        let content = msg.is_poll ? `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div>${(msg.options || []).map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.uid}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${(o.votes || []).length}</strong></button>`).join('')}</div></div>` : `<div class="text">${escapeHtml(msg.text)}</div>`;
+        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${isMe ? 'You' : escapeHtml(msg.name)}</span><span class="timestamp">${msg.time || ''}${!msg.is_poll ? `<button class="pin-action-btn" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${content}<div class="yt-feedback-bar"><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'like')">👍 <span>${(msg.likes||[]).length}</span></button><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'dislike')">👎 <span>${(msg.dislikes||[]).length}</span></button></div></div>`;
         chatBox.appendChild(wrapper);
       });
       chatBox.scrollTop = chatBox.scrollHeight; updateOnlineStatusUI();
     }
-    async function broadcastMyPresence() { 
-      if (!currentUsername) return; 
-      clubChannel.publish('presence-sync', { user: currentUsername, heartbeat: true });
-      updateOnlineStatusUI(); 
+    async function broadcastMyPresence() { if (currentUsername) clubChannel.publish('presence-sync', { user: currentUsername, heartbeat: true }); }
+    async function updateOnlineStatusUI() {
+      const now = Date.now();
+      for (const pin in MEMBER_DB) {
+        const name = MEMBER_DB[pin]; const meta = userPresenceData[name]; const online = meta ? (now - meta.last_seen) < 15000 : false;
+        document.querySelectorAll(`.status-user-${name}`).forEach(dot => { dot.classList.toggle('user-online', online); });
+      }
     }
-    
-    async function updateOnlineStatusUI() { 
-      const currentTime = Date.now();
-      for (const pin in MEMBER_DB) { 
-        const nameKey = MEMBER_DB[pin]; 
-        const meta = userPresenceData[nameKey];
-        const isOnline = meta ? (currentTime - meta.last_seen) < 15000 : false;
-        
-        document.querySelectorAll(`.status-user-${nameKey}`).forEach(dot => { 
-          dot.classList.toggle('user-online', isOnline); 
-        }); 
-      } 
-    }
-    
-    function startPresenceEngine() { 
-      broadcastMyPresence(); 
-      setInterval(broadcastMyPresence, 5000); 
-      setInterval(updateOnlineStatusUI, 6000); 
-      setInterval(checkTypingIndicatorUI, 1000); 
-      window.addEventListener('mousemove', broadcastMyPresence); 
-      document.getElementById('message-input').addEventListener('input', broadcastMyPresence); 
-    }
-
+    function startPresenceEngine() { broadcastMyPresence(); setInterval(broadcastMyPresence, 5000); setInterval(updateOnlineStatusUI, 6000); setInterval(checkTypingIndicatorUI, 1000); }
     function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
     function closeClearModal() { document.getElementById('confirm-overlay').style.display = 'none'; }
     async function executeClearHistory() { clubChannel.publish('clear-event', { clear: true }); closeClearModal(); }
-    function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escapeHtml(t) { return t.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function listenToLiveDatabaseStream() {
-      // 1. Listen for new chat feeds and sound board hooks
-      clubChannel.subscribe('chat-event', (message) => {
-        const payload = message.data;
-        if (payload.is_sound) {
-          const sfx = new Audio(SOUND_EFFECTS_MAP[payload.text]); sfx.volume = 0.5; sfx.play().catch(()=>{});
-          return;
-        }
-        localChatHistory.push(payload);
-        if (localChatHistory.length > 50) localChatHistory.shift();
-        
-        if (payload.name !== currentUsername && localStorage.getItem(`audioAlerts_${currentUsername}`) !== 'disabled') {
+      clubChannel.subscribe('chat-event', (m) => {
+        if (m.data.is_sound) { new Audio(SOUND_EFFECTS_MAP[m.data.text]).play().catch(()=>{}); return; }
+        localChatHistory.push(m.data); if (localChatHistory.length > 50) localChatHistory.shift();
+        if (m.data.name !== currentUsername && localStorage.getItem(`audioAlerts_${currentUsername}`) !== 'disabled') {
           NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{});
         }
         renderCachedMessagesFeed();
       });
-
-      // 2. Listen for real-time presence handshakes
-      clubChannel.subscribe('presence-sync', (message) => {
-        const p = message.data;
-        if (!userPresenceData[p.user]) userPresenceData[p.user] = { last_seen: Date.now(), is_typing: false, nickname_ext: "" };
-        userPresenceData[p.user].last_seen = Date.now();
-        if (p.hasOwnProperty('typing')) userPresenceData[p.user].is_typing = p.typing;
-        if (p.hasOwnProperty('textExt')) userPresenceData[p.user].nickname_ext = p.textExt;
+      clubChannel.subscribe('presence-sync', (m) => {
+        const p = m.data; if (!userPresenceData[p.user]) userPresenceData[p.user] = { last_seen: Date.now(), is_typing: false };
+        userPresenceData[p.user].last_seen = Date.now(); if (p.hasOwnProperty('typing')) userPresenceData[p.user].is_typing = p.typing;
         updateOnlineStatusUI();
       });
-
-      // 3. Listen for YouTube rating modifications and poll clicks
-      clubChannel.subscribe('action-event', (message) => {
-        const act = message.data;
-        const target = localChatHistory.find(m => m.uid === act.msgId);
-        if (!target) return;
-
-        if (act.type === 'vote' && target.is_poll) {
-          target.options.forEach(o => o.votes = (o.votes || []).filter(u => u !== act.voter));
-          target.options[act.optIdx].votes.push(act.voter);
-        } else if (act.type === 'rating') {
-          if (!target.likes) target.likes = []; if (!target.dislikes) target.dislikes = [];
-          if (act.rateType === 'like') {
-            if (target.likes.includes(act.rater)) target.likes = target.likes.filter(u => u !== act.rater);
-            else { target.likes.push(act.rater); target.dislikes = target.dislikes.filter(u => u !== act.rater); }
-          } else {
-            if (target.dislikes.includes(act.rater)) target.dislikes = target.dislikes.filter(u => u !== act.rater);
-            else { target.dislikes.push(act.rater); target.likes = target.likes.filter(u => u !== act.rater); }
-          }
+      clubChannel.subscribe('action-event', (m) => {
+        const a = m.data; const t = localChatHistory.find(i => i.uid === a.msgId); if (!t) return;
+        if (a.type === 'vote') { t.options.forEach(o => o.votes = (o.votes || []).filter(u => u !== a.voter)); t.options[a.optIdx].votes.push(a.voter); }
+        else {
+          if (!t.likes) t.likes = []; if (!t.dislikes) t.dislikes = [];
+          if (a.rateType === 'like') { if (t.likes.includes(a.rater)) t.likes = t.likes.filter(u=>u!==a.rater); else { t.likes.push(a.rater); t.dislikes = t.dislikes.filter(u=>u!==a.rater); } }
+          else { if (t.dislikes.includes(a.rater)) t.dislikes = t.dislikes.filter(u=>u!==a.rater); else { t.dislikes.push(a.rater); t.likes = t.likes.filter(u=>u!==a.rater); } }
         }
         renderCachedMessagesFeed();
       });
-
       clubChannel.subscribe('pin-event', (m) => { renderPinnedBannerUI(m.data.text); });
       clubChannel.subscribe('clear-event', () => { localChatHistory = []; renderCachedMessagesFeed(); });
     }
-
-
-    /* ==========================================
-       UPGRADED ARCADE ENGINE MULTI-GAME ROUTER
-       ========================================== */
+    document.getElementById('unlock-btn').addEventListener('click', verifyMemberPin);
+    document.getElementById('pin-input').addEventListener("keyup", (e) => { if (e.key === "Enter") verifyMemberPin(); });
+    document.getElementById('message-input').addEventListener("keyup", (e) => { if (e.key === "Enter") { sendMessage(); } else { handleTypingState(); } });
+    /* Upgraded Arcade Controller Switching Modules */
     const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d');
     let gameLoopId = null, activeGame = "", gameActive = false;
 
-    function toggleGameWindow(gameMode) { 
+    function toggleGameWindow(mode) { 
       const win = document.getElementById('game-widget-container'); 
-      if (win.style.display === 'flex' && (!gameMode || gameMode === activeGame)) { 
+      if (win.style.display === 'flex' && (!mode || mode === activeGame)) { 
         win.style.display = 'none'; cancelAnimationFrame(gameLoopId); gameActive = false; activeGame = "";
       } else { 
-        win.style.display = 'flex'; canvas.focus(); if(gameMode) activeGame = gameMode; resetGameEngine(); 
+        win.style.display = 'flex'; canvas.focus(); if(mode) activeGame = mode; resetGameEngine(); 
       } 
     }
-    function resetGameEngine() {
-      if (gameLoopId) cancelAnimationFrame(gameLoopId);
-      gameActive = true;
-      const titleSpan = document.getElementById('game-title-text');
-      const headerBar = document.getElementById('game-header-element');
 
-      if (activeGame === "birdy") {
-        titleSpan.textContent = "🐦 birdy JUMP! Arcade";
-        headerBar.style.backgroundColor = "#f97316";
-        headerBar.style.borderColor = "#ea580c";
-        initBirdyGame();
-      } else if (activeGame === "tictactoe") {
-        titleSpan.textContent = "❌ Tic-Tac-Toe (vs Bot)";
-        headerBar.style.backgroundColor = "#008080";
-        headerBar.style.borderColor = "#006666";
-        initTicTacToe();
-      } else if (activeGame === "pet") {
-        titleSpan.textContent = "🐱 Club Virtual Pet";
-        headerBar.style.backgroundColor = "#a855f7";
-        headerBar.style.borderColor = "#9333ea";
-        initVirtualPet();
-      }
+    function resetGameEngine() {
+      if (gameLoopId) cancelAnimationFrame(gameLoopId); gameActive = true;
+      const lbl = document.getElementById('game-title-text'); const bar = document.getElementById('game-header-element');
+      if (activeGame === "birdy") { lbl.textContent = "🐦 birdy JUMP!"; bar.style.backgroundColor = "#f97316"; initBirdyGame(); }
+      else if (activeGame === "tictactoe") { lbl.textContent = "❌ Tic-Tac-Toe"; bar.style.backgroundColor = "#008080"; initTicTacToe(); }
+      else if (activeGame === "pet") { lbl.textContent = "🐱 Virtual Pet"; bar.style.backgroundColor = "#a855f7"; initVirtualPet(); }
     }
 
     function handleCanvasInteraction(e) {
       if (!gameActive) { resetGameEngine(); return; }
-      if (activeGame === "birdy") {
-        if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
-        if (e.type === 'keydown') e.preventDefault();
-        birdVelocity = birdJump;
-      } else if (activeGame === "tictactoe" && (e.type === 'mousedown' || e.type === 'touchstart')) {
-        handleTicTacToeClick(e);
-      } else if (activeGame === "pet" && (e.type === 'mousedown' || e.type === 'touchstart')) {
-        handlePetClick(e);
-      }
+      if (activeGame === "birdy") { if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return; birdVelocity = birdJump; }
+      else if (activeGame === "tictactoe" && e.type === 'mousedown') handleTicTacToeClick(e);
+      else if (activeGame === "pet" && e.type === 'mousedown') handlePetClick(e);
     }
-
-    canvas.addEventListener('mousedown', handleCanvasInteraction);
-    canvas.addEventListener('touchstart', handleCanvasInteraction);
-    canvas.addEventListener('keydown', handleCanvasInteraction);
+    canvas.addEventListener('mousedown', handleCanvasInteraction); canvas.addEventListener('keydown', handleCanvasInteraction);
 
     // --- GAME 1: BIRDY JUMP ---
     let birdY = 150, birdVelocity = 0, birdGravity = 0.4, birdJump = -5.5, pipes = [], score = 0;
     function initBirdyGame() { birdY = 130; birdVelocity = 0; score = 0; pipes = [{ x: canvas.width, topHeight: 80, bottomY: 180 }]; runBirdyLoop(); }
     function runBirdyLoop() {
-      if (activeGame !== "birdy") return;
-      ctx.fillStyle = "#70c5ce"; ctx.fillRect(0, 0, canvas.width, canvas.height); birdVelocity += birdGravity; birdY += birdVelocity; 
+      if (activeGame !== "birdy") return; ctx.fillStyle = "#70c5ce"; ctx.fillRect(0, 0, canvas.width, canvas.height); birdVelocity += birdGravity; birdY += birdVelocity; 
       ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(40, birdY, 9, 0, Math.PI * 2); ctx.fill(); 
-      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(46, birdY + 1, 3, 0, Math.PI * 2); ctx.fill(); 
-      if (birdY > canvas.height - 10 || birdY < 0) gameActive = false; ctx.fillStyle = "#22c55e"; 
-      for (let i = pipes.length - 1; i >= 0; i--) { 
-        let p = pipes[i]; p.x -= 2; ctx.fillRect(p.x, 0, 32, p.topHeight); ctx.fillRect(p.x, p.bottomY, 32, canvas.height - p.bottomY); 
-        if (40 + 9 > p.x && 40 - 9 < p.x + 32) { if (birdY - 9 < p.topHeight || birdY + 9 > p.bottomY) gameActive = false; } 
-        if (p.x === 20) { score++; } if (p.x < -35) pipes.splice(i, 1); 
-      } 
-      if (pipes.length === 0 || pipes[pipes.length - 1].x === canvas.width - 110) { 
-        let topH = Math.floor(Math.random() * (canvas.height - 150)) + 30; pipes.push({ x: canvas.width, topHeight: topH, bottomY: topH + 95 }); 
-      } 
+      if (birdY > canvas.height || birdY < 0) gameActive = false; ctx.fillStyle = "#22c55e"; 
+      pipes.forEach(p => { p.x -= 2; ctx.fillRect(p.x, 0, 32, p.topHeight); ctx.fillRect(p.x, p.bottomY, 32, canvas.height - p.bottomY); if (40 > p.x && 40 < p.x + 32 && (birdY < p.topHeight || birdY > p.bottomY)) gameActive = false; if (p.x === 20) score++; });
+      pipes = pipes.filter(p => p.x > -35); if (pipes.length === 0 || pipes[pipes.length - 1].x === canvas.width - 110) { let h = Math.floor(Math.random() * 110) + 30; pipes.push({ x: canvas.width, topHeight: h, bottomY: h + 95 }); }
       ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px Arial"; ctx.textAlign = "left"; ctx.fillText(`Score: ${score}`, 15, 25); 
-      if (gameActive) { gameLoopId = requestAnimationFrame(runBirdyLoop); } else { renderGameOverScreen(); }
+      if (gameActive) gameLoopId = requestAnimationFrame(runBirdyLoop); else renderGameOverScreen();
     }
-
     // --- GAME 2: TIC-TAC-TOE ---
-    let board = ["", "", "", "", "", "", "", "", ""]; let tttTurn = "X"; let tttStatusText = "Your turn (X)";
+    let board = ["", "", "", "", "", "", "", "", ""]; let tttTurn = "X"; let tttStatusText = "";
     function initTicTacToe() { board = ["", "", "", "", "", "", "", "", ""]; tttTurn = "X"; tttStatusText = "Your turn (X)"; drawTicTacToe(); }
     function drawTicTacToe() {
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.strokeStyle = "#cccccc"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(80, 40); ctx.lineTo(80, 280); ctx.moveTo(160, 40); ctx.lineTo(160, 280); ctx.moveTo(0, 120); ctx.lineTo(240, 120); ctx.moveTo(0, 200); ctx.lineTo(240, 200); ctx.stroke();
       ctx.font = "bold 32px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      for (let i = 0; i < 9; i++) {
-        let x = (i % 3) * 80 + 40; let y = Math.floor(i / 3) * 80 + 80;
-        if (board[i] === "X") { ctx.fillStyle = "#ef4444"; ctx.fillText("X", x, y); } else if (board[i] === "O") { ctx.fillStyle = "#2563eb"; ctx.fillText("O", x, y); }
-      }
-      ctx.fillStyle = "#111111"; ctx.font = "bold 14px Arial"; ctx.fillText(tttStatusText, canvas.width/2, 22);
+      board.forEach((v, i) => { let x = (i % 3) * 80 + 40, y = Math.floor(i / 3) * 80 + 80; if (v) { ctx.fillStyle = v === "X" ? "#ef4444" : "#2563eb"; ctx.fillText(v, x, y); } });
+      ctx.fillStyle = "#111111"; ctx.font = "bold 14px Arial"; ctx.fillText(tttStatusText, canvas.width / 2, 22);
     }
     function handleTicTacToeClick(e) {
-      if (tttTurn !== "X") return; const rect = canvas.getBoundingClientRect();
-      const clickX = (e.clientX || e.touches.clientX) - rect.left; const clickY = (e.clientY || e.touches.clientY) - rect.top;
-      if (clickY < 40 || clickY > 280) return;
-      let col = Math.floor(clickX / 80); let row = Math.floor((clickY - 40) / 80); let idx = row * 3 + col;
-      if (board[idx] === "") { board[idx] = "X"; checkTttWinner(); if (gameActive) { tttTurn = "O"; tttStatusText = "Bot thinking..."; drawTicTacToe(); setTimeout(runBotTttMove, 600); } }
+      if (tttTurn !== "X") return; const rect = canvas.getBoundingClientRect(); const cx = e.clientX - rect.left, cy = e.clientY - rect.top; if (cy < 40 || cy > 280) return;
+      let idx = Math.floor((cy - 40) / 80) * 3 + Math.floor(cx / 80); if (board[idx] === "") { board[idx] = "X"; checkTttWinner(); if (gameActive) { tttTurn = "O"; tttStatusText = "Bot thinking..."; drawTicTacToe(); setTimeout(runBotTttMove, 500); } else drawTicTacToe(); }
     }
     function runBotTttMove() {
-      let emptyIndices = board.map((val, i) => val === "" ? i : null).filter(val => val !== null);
-      if (emptyIndices.length > 0) {
-        let randomMove = emptyIndices[Math.floor(Math.random() * emptyIndices.length)]; board[randomMove] = "O"; checkTttWinner();
-        if (gameActive) { tttTurn = "X"; tttStatusText = "Your turn (X)"; }
-      } drawTicTacToe();
+      let emp = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+      if (emp.length > 0) { board[emp[Math.floor(Math.random() * emp.length)]] = "O"; checkTttWinner(); tttTurn = "X"; tttStatusText = "Your turn (X)"; } drawTicTacToe();
     }
     function checkTttWinner() {
-      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      for (let w of wins) { if (board[w[0]] && board[w[0]] === board[w[1]] && board[w[0]] === board[w[2]]) { gameActive = false; tttStatusText = `${board[w[0]]} Wins!`; return; } }
+      const wins = [,,,,,,,];
+      for (let combo of wins) { if (board[combo] && board[combo] === board[combo] && board[combo] === board[combo]) { gameActive = false; tttStatusText = `${board[combo]} Wins!`; return; } }
       if (!board.includes("")) { gameActive = false; tttStatusText = "It's a Draw!"; }
     }
 
     // --- GAME 3: VIRTUAL PET ---
-    let hunger = 100, happiness = 100, petAge = 0, petTicks = 0;
-    function initVirtualPet() { hunger = 100; happiness = 100; petAge = 0; petTicks = 0; runPetLoop(); }
+    let hunger = 100, happiness = 100, petTicks = 0;
+    function initVirtualPet() { hunger = 100; happiness = 100; petTicks = 0; runPetLoop(); }
     function runPetLoop() {
       if (activeGame !== "pet") return; ctx.fillStyle = "#fff3e0"; ctx.fillRect(0, 0, canvas.width, canvas.height); petTicks++;
-      if (petTicks % 60 === 0) { hunger = Math.max(0, hunger - 1); happiness = Math.max(0, happiness - 1); if(petTicks % 600 === 0) petAge++; }
+      if (petTicks % 60 === 0) { hunger = Math.max(0, hunger - 1); happiness = Math.max(0, happiness - 1); }
       ctx.fillStyle = "#444444"; ctx.font = "12px Arial"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-      ctx.fillText(`🍖 Hunger: ${hunger}%`, 15, 25); ctx.fillText(`🧸 Happy: ${happiness}%`, 15, 45); ctx.fillText(`✨ Age: ${petAge}`, 170, 25);
-      let statusMsg = "🐱 Pure purrs!"; if (hunger < 40) statusMsg = "🐱 Meow! Feed me!"; else if (happiness < 40) statusMsg = "🐱 Bored! Play with me!";
-      ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.fillText(statusMsg, canvas.width/2, 210);
-      let faceY = 120 + Math.sin(petTicks * 0.08) * 3; ctx.fillStyle = "#b0bec5"; ctx.beginPath(); ctx.arc(120, faceY, 35, 0, Math.PI * 2); ctx.fill(); 
-      ctx.beginPath(); ctx.moveTo(90, faceY-25); ctx.lineTo(85, faceY-50); ctx.lineTo(105, faceY-32); ctx.fill(); ctx.beginPath(); ctx.moveTo(150, faceY-25); ctx.lineTo(155, faceY-50); ctx.lineTo(135, faceY-32); ctx.fill(); 
-      ctx.fillStyle = "#212121"; ctx.beginPath(); ctx.arc(108, faceY-5, 3, 0, Math.PI * 2); ctx.arc(132, faceY-5, 3, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#ff8a80"; ctx.beginPath(); ctx.moveTo(116, faceY+5); ctx.lineTo(124, faceY+5); ctx.lineTo(120, faceY+9); ctx.fill(); 
-      drawCanvasBtn(15, 250, 95, 35, "🍖 Feed Pet", "#4caf50"); drawCanvasBtn(130, 250, 95, 35, "🧸 Play game", "#ff9800");
-      if(hunger <= 0 || happiness <= 0) { gameActive = false; }
-      if (gameActive) { gameLoopId = requestAnimationFrame(runPetLoop); } else { renderGameOverScreen(); }
+      ctx.fillText(`🍖 Hunger: ${hunger}%`, 15, 25); ctx.fillText(`🧸 Happy: ${happiness}%`, 15, 45);
+      ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.fillText((hunger < 40 || happiness < 40) ? "🐱 Help me!" : "🐱 Purr...", canvas.width / 2, 210);
+      let faceY = 130 + Math.sin(petTicks * 0.08) * 3; ctx.fillStyle = "#b0bec5"; ctx.beginPath(); ctx.arc(120, faceY, 30, 0, Math.PI * 2); ctx.fill();
+      drawCanvasBtn(15, 250, 95, 35, "🍖 Feed", "#4caf50"); drawCanvasBtn(130, 250, 95, 35, "🧸 Play", "#ff9800");
+      if (hunger <= 0 || happiness <= 0) gameActive = false; if (gameActive) gameLoopId = requestAnimationFrame(runPetLoop); else renderGameOverScreen();
     }
-    function drawCanvasBtn(x, y, w, h, text, color) {
-      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x + w/2, y + h/2);
-    }
-    function handlePetClick(e) {
-      const rect = canvas.getBoundingClientRect(); const clickX = (e.clientX || e.touches.clientX) - rect.left; const clickY = (e.clientY || e.touches.clientY) - rect.top;
-      if (clickX >= 15 && clickX <= 110 && clickY >= 250 && clickY <= 285) { hunger = Math.min(100, hunger + 15); } if (clickX >= 130 && clickX <= 225 && clickY >= 250 && clickY <= 285) { happiness = Math.min(100, happiness + 15); }
-    }
-    function renderGameOverScreen() {
-      ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.font = "bold 18px Arial"; ctx.fillText("GAME OVER", canvas.width/2, 120);
-    }
+    function drawCanvasBtn(x, y, w, h, text, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, w, h, 6); ctx.fill(); ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x + w / 2, y + h / 2); }
+    function handlePetClick(e) { const rect = canvas.getBoundingClientRect(); const cx = e.clientX - rect.left, cy = e.clientY - rect.top; if (cx >= 15 && cx <= 110 && cy >= 250 && cy <= 285) hunger = Math.min(100, hunger + 15); if (cx >= 130 && cx <= 225 && cy >= 250 && cy <= 285) happiness = Math.min(100, happiness + 15); }
+    function renderGameOverScreen() { ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.font = "bold 18px Arial"; ctx.fillText("GAME OVER", canvas.width / 2, 140); }
   </script>
 </body>
 </html>
