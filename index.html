@@ -15,72 +15,39 @@
       overflow: hidden;
     }
     body.dark-mode { background-color: #1e1e1e; color: #f1f9fe; }
-    
-    /* Dynamic Theme-Specific Wallpaper Engine Classes */
-    body.bg-light-white { background-image: none; background-color: #ffffff; }
-    body.bg-light-skyblue { background-image: none; background-color: #e0f2fe; }
-    body.bg-dark-black { background-image: none; background-color: #121212; }
-    body.bg-dark-darkblue { background-image: none; background-color: #0f172a; }
-    body.bg-shared-flag {
-      background-color: #a3112e;
-      background-image: 
-        linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.2) 50%),
-        linear-gradient(rgba(255,255,255,1) 50%, transparent 50%),
-        linear-gradient(90deg, #192a56 38%, transparent 38%);
-      background-size: 40px 100%, 100% 30px, 100% 100%;
-      background-repeat: repeat-x, repeat, no-repeat;
-    }
-    body.dark-mode.bg-shared-flag { opacity: 0.88; }
-    
     .header {
-      background-color: #78c5f1; color: #333333;
-      padding: 15px; font-weight: bold; font-size: 1.2em;
-      text-align: center; border-bottom: 2px solid #e0e0e0;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 10;
+      background-color: #78c5f1; color: #333333; padding: 15px; font-weight: bold; font-size: 1.2em;
+      text-align: center; border-bottom: 2px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; z-index: 10;
     }
     .header-title { flex: 1; text-align: center; margin-left: 50px; }
     .header-actions { display: flex; gap: 12px; align-items: center; }
-    .dark-toggle-btn {
-      background: #008080; color: white; border: none; padding: 6px 12px;
-      border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer;
-      transition: transform 0.1s;
-    }
+    .dark-toggle-btn { background: #008080; color: white; border: none; padding: 6px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
     .dark-toggle-btn:hover { transform: scale(1.05); }
-    .settings-toggle-btn {
-      background: none; border: none; font-size: 1.2em; cursor: pointer;
-      transition: transform 0.2s; padding: 5px;
-    }
+    .settings-toggle-btn { background: none; border: none; font-size: 1.2em; cursor: pointer; transition: transform 0.2s; padding: 5px; }
     .settings-toggle-btn:hover { transform: rotate(45deg); }
-    #lock-screen {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex: 1; padding: 20px; background-color: transparent;
-    }
+    #lock-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 20px; background-color: transparent; }
     .lock-card { text-align: center; width: 100%; max-width: 300px; }
     .lock-card p { font-size: 1em; margin-bottom: 15px; }
     body.dark-mode .lock-card p { color: #ffffff; }
-    
-    #pin-input {
-      width: 100%; padding: 12px; font-size: 1.4em; letter-spacing: 6px;
-      text-align: center; border: 2px solid #e0e0e0; border-radius: 6px;
-      outline: none; margin-bottom: 15px; background: #ffffff; color: #333333;
-    }
-    #unlock-btn {
-      background-color: #008080; color: #ffffff; font-weight: bold;
-      border: none; padding: 12px; border-radius: 6px;
-      cursor: pointer; width: 100%; font-size: 1em;
-    }
+    #pin-input { width: 100%; padding: 12px; font-size: 1.4em; letter-spacing: 6px; text-align: center; border: 2px solid #e0e0e0; border-radius: 6px; outline: none; margin-bottom: 15px; background: #ffffff; color: #333333; }
+    #unlock-btn { background-color: #008080; color: #ffffff; font-weight: bold; border: none; padding: 12px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 1em; }
     #error-msg { color: #d93025; font-size: 0.9em; margin-top: 10px; min-height: 20px; }
-    
     #chat-screen { display: none; flex-direction: column; flex: 1; overflow: hidden; position: relative; }
-    #chat-box { flex: 1; overflow-y: auto; padding: 15px; background-color: transparent; display: flex; flex-direction: column; }
+    #chat-box { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; background-size: cover; background-position: center; }
+    
+    .bg-white { background-color: #ffffff !important; background-image: none !important; }
+    .bg-sky-blue { background-color: #e0f2fe !important; background-image: none !important; }
+    .bg-black { background-color: #000000 !important; background-image: none !important; }
+    .bg-dark-blue { background-color: #0f172a !important; background-image: none !important; }
+    .bg-american-flag {
+      background-color: #ffffff !important;
+      background-image: linear-gradient(90deg, transparent 49%, rgba(0, 40, 104, 0.1) 49%, rgba(0, 40, 104, 0.1) 51%, transparent 51%), linear-gradient(rgba(191, 10, 48, 0.12) 50%, transparent 50%) !important;
+      background-size: 40px 40px, 100% 30px !important;
+    }
     .chat-utilities { display: flex; justify-content: flex-end; padding-bottom: 10px; width: 100%; }
     .clear-btn { background: none; border: none; color: #d93025; font-weight: bold; font-size: 0.85em; cursor: pointer; padding: 5px 10px; border-radius: 4px; }
     .clear-btn:hover { background-color: rgba(217, 48, 37, 0.1); }
-    #confirm-overlay, #poll-creator-overlay {
-      display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1005;
-    }
+    #confirm-overlay, #poll-creator-overlay { display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1005; }
     .confirm-box, .poll-create-box { background: white; color: #333333; padding: 20px; border-radius: 8px; text-align: center; width: 100%; max-width: 290px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     body.dark-mode .poll-create-box { background: #252525; color: white; }
     .confirm-box p { margin: 0 0 15px 0; font-size: 0.95em; font-weight: bold; }
@@ -90,7 +57,7 @@
     .msg-wrapper { display: flex; width: 100%; margin-bottom: 12px; }
     .msg-wrapper.my-msg { justify-content: flex-end; }
     .msg-wrapper.other-msg { justify-content: flex-start; }
-    .msg-container { padding: 10px 14px; border-radius: 8px; max-width: 75%; word-wrap: break-word; position: relative; color: #333333; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .msg-container { padding: 10px 14px; border-radius: 8px; max-width: 75%; word-wrap: break-word; position: relative; color: #333333; display: flex; flex-direction: column; }
     .my-msg .msg-container { border-right: 4px solid; border-radius: 8px 8px 0px 8px; }
     .other-msg .msg-container { border-left: 4px solid; border-radius: 8px 8px 8px 0px; }
     
@@ -107,6 +74,7 @@
     .timestamp { font-size: 0.75em; color: #666666; display: flex; align-items: center; margin-left: auto; }
     #typing-indicator { padding: 5px 15px; font-size: 0.8em; color: #777777; font-style: italic; background-color: transparent; min-height: 22px; }
     body.dark-mode #typing-indicator { color: #e0e0e0; }
+
     .yt-feedback-bar { display: flex; gap: 14px; align-items: center; margin-top: 6px; font-size: 0.78em; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 4px; }
     .yt-rate-btn { background: none; border: none; cursor: pointer; padding: 2px 4px; border-radius: 4px; display: flex; align-items: center; gap: 3px; color: #555; font-weight: 500; }
     .yt-rate-btn:hover { background: rgba(0,0,0,0.05); }
@@ -121,7 +89,6 @@
     body.dark-mode .chat-time-divider { color: #aaaaaa; }
     .msg-status-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #94a3b8; display: inline-block; transition: background-color 0.3s, box-shadow 0.3s; }
     .msg-status-dot.user-online { background-color: #22c55e; box-shadow: 0 0 6px #22c55e; }
-
     .poll-card { background: #ffffff; border: 1.5px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-top: 6px; width: 100%; max-width: 280px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333333; }
     body.dark-mode .poll-card { background: #333333; border-color: #444444; color: #ffffff; }
     .poll-question { font-weight: bold; margin-bottom: 8px; font-size: 0.95em; text-align: left; }
@@ -142,6 +109,15 @@
     .sidebar-close-btn { background: none; border: none; font-size: 1.3em; cursor: pointer; color: #888; }
     .sidebar-section { margin-bottom: 20px; }
     .sidebar-section-title { font-size: 0.8em; font-weight: bold; color: #888888; text-transform: uppercase; margin-bottom: 8px; }
+    
+    .sound-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .sound-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; font-size: 0.8em; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+    .sound-btn:hover { background: #e2e8f0; }
+    body.dark-mode .sound-btn { background: #334155; border-color: #475569; color: white; }
+    body.dark-mode .sound-btn:hover { background: #475569; }
+
+    .wallpaper-select, .nickname-field { width: 100%; padding: 8px; font-size: 0.85em; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; background: white; color: #333; }
+    body.dark-mode .wallpaper-select, body.dark-mode .nickname-field { background: #334155; color: white; border-color: #475569; }
     .controls-area { border-top: 1px solid #e0e0e0; background: #ffffff; padding: 12px 15px; transition: background 0.3s; display: flex; flex-direction: column; gap: 8px; }
     body.dark-mode .controls-area { background: #1a1a1a; border-top-color: #333333; }
     .control-utility-row { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px; }
@@ -162,21 +138,7 @@
     .char-counter { font-size: 0.7em; color: #888888; text-align: right; margin-top: 4px; padding-right: 5px; }
     body.dark-mode .char-counter { color: #aaaaaa; }
 
-    .theme-picker { display: flex; gap: 6px; align-items: center; }
-    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.2); transition: transform 0.1s; }
-    .color-dot:hover { transform: scale(1.2); }
-    .dot-red { background-color: #ef4444; } .dot-orange { background-color: #f97316; } .dot-yellow { background-color: #eab308; } .dot-green { background-color: #5bb335; } .dot-cyan { background-color: #06b6d4; } .dot-blue { background-color: #78c5f1; } .dot-purple { background-color: #a855f7; }
-
-    .audio-switch-row, .wp-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; margin-bottom: 6px; }
     .sidebar-arcade-btn { color: white; border: none; padding: 10px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9em; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    
-    /* Live Sync Soundboard Styles Layout */
-    .soundboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 5px; }
-    .sound-trigger-btn { padding: 8px; font-size: 0.82em; font-weight: bold; background: #e2e8f0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; display: flex; justify-content: center; gap: 4px; color: #333; }
-    body.dark-mode .sound-trigger-btn { background: #334155; border-color: #475569; color: #fff; }
-    .sound-trigger-btn:hover { background: #cbd5e1; }
-    body.dark-mode .sound-trigger-btn:hover { background: #475569; }
-
     #game-widget-container { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
     #game-popup-window { flex-direction: column; background: #222; border: 3px solid #f97316; border-radius: 8px; overflow: hidden; }
     .game-header-bar { background: #f97316; color: white; padding: 6px 12px; font-weight: bold; font-size: 0.85em; display: flex; justify-content: space-between; transition: background-color 0.2s; }
@@ -236,8 +198,7 @@
         </div>
       </div>
     </div>
-
-    <div id="chat-box"></div>
+    <div id="chat-box" class="bg-white"></div>
     <div id="typing-indicator"></div>
     <div class="controls-area">
       <div class="control-utility-row">
@@ -259,6 +220,7 @@
       </div>
     </div>
   </div>
+
   <!-- Collapsible Utility Settings Sidebar Drawer Panel Layout -->
   <div id="utility-sidebar">
     <div class="sidebar-header">
@@ -266,12 +228,28 @@
       <button class="sidebar-close-btn" onclick="toggleSidebarDrawer()">✕</button>
     </div>
 
-    
+    <!-- Upgrade Feature 1: Custom Custom Nickname / Extension Form -->
     <div class="sidebar-section">
-      <div class="sidebar-section-title">Club Nickname Mod</div>
-      <div style="display: flex; gap: 6px;">
-        <input type="text" id="nickname-input" class="poll-input-field" style="margin-bottom:0;" placeholder="Add emojis or tag...">
-        <button class="create-poll-launcher-btn" style="background:#008080;" onclick="saveMyCustomNickname()">Save</button>
+      <div class="sidebar-section-title">Club Nickname Extension</div>
+      <input type="text" id="nickname-input-field" class="nickname-field" placeholder="Add emoji or description..." oninput="updateMyDisplayNickname()" maxlength="20">
+    </div>
+
+    <!-- Upgrade Feature 2: Smart Theme Wallpaper Router -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Chat Wallpaper Background</div>
+      <select id="wallpaper-dropdown" class="wallpaper-select" onchange="updateChatWallpaperUI()">
+        <!-- Options generated dynamically on theme status inside code -->
+      </select>
+    </div>
+
+    <!-- Upgrade Feature 3: Synchronized Clubhouse Soundboard Grid Row -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Club Live Soundboard</div>
+      <div class="sound-grid">
+        <button class="sound-btn" onclick="triggerNetworkSound('boom')">💥 Boom!</button>
+        <button class="sound-btn" onclick="triggerNetworkSound('yay')">🎉 Yay!</button>
+        <button class="sound-btn" onclick="triggerNetworkSound('fail')">🎺 Fail</button>
+        <button class="sound-btn" onclick="triggerNetworkSound('oof')">👀 Oof</button>
       </div>
     </div>
 
@@ -285,25 +263,6 @@
         <div class="color-dot dot-cyan" onclick="changeMyTheme('cyan')"></div>
         <div class="color-dot dot-blue" onclick="changeMyTheme('blue')"></div>
         <div class="color-dot dot-purple" onclick="changeMyTheme('purple')"></div>
-      </div>
-    </div>
-
-    <!-- NEW: Theme Context Responsive Wallpaper Switcher Selector -->
-    <div class="sidebar-section">
-      <div class="sidebar-section-title">Chat Wallpaper</div>
-      <div id="wallpaper-selector-zone">
-        <!-- Injected dynamically by logic loops based on current theme setting -->
-      </div>
-    </div>
-
-    <!-- NEW: Live Multiplayer Sync Soundboard Trigger Controls -->
-    <div class="sidebar-section">
-      <div class="sidebar-section-title">Club Soundboard</div>
-      <div class="soundboard-grid">
-        <button class="sound-trigger-btn" onclick="broadcastSoundChime('boom')">💥 Boom</button>
-        <button class="sound-trigger-btn" onclick="broadcastSoundChime('yay')">🎉 Yay</button>
-        <button class="sound-trigger-btn" onclick="broadcastSoundChime('fail')">🎺 Fail</button>
-        <button class="sound-trigger-btn" onclick="broadcastSoundChime('oof')">👀 Oof</button>
       </div>
     </div>
 
@@ -336,12 +295,12 @@
     </div>
   </div>
 
-  <script src="https://jsdelivr.net"></script>
+  <!-- LOAD THE FIREWALL-UNBLOCKED ABLY NETWORKING LIBRARY -->
+  <script src="https://ably.com"></script>
   <script>
-    // Paste your actual credentials here from your Supabase settings panel
-    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-    const SUPABASE_KEY = "YOUR_ANON_PUBLIC_KEY";
-    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // Paste your secret copied root key right inside the single quotes below!
+    const ab = new Ably.Realtime('babimw.InbYxw:q3mZqH3bebmmfqNl8Ia_Afx1AxNJjIPWQAGQBaHwukI');
+    const clubChannel = ab.channels.get('club-room');
 
     const MEMBER_DB = {
       "1111": "Abi", "1213": "Layla", "1321": "Ezra",
@@ -353,20 +312,20 @@
       "Abi": "#2563eb", "Layla": "#db2777", "Ezra": "#7c3aed"
     };
 
-    // Public Soundboard Asset Library URLs [Verified Mixkit CDN links]
-    const AUDIO_RESOURCES = {
-      chime: 'https://mixkit.co',
-      boom: 'https://mixkit.co',
-      yay: 'https://mixkit.co',
-      fail: 'https://mixkit.co',
-      oof: 'https://mixkit.co'
+    // Public Soundboard Audio Asset Mapping URLs
+    const SOUND_EFFECTS_MAP = {
+      "boom": "https://google.com",
+      "yay": "https://google.com",
+      "fail": "https://google.com",
+      "oof": "https://google.com"
     };
 
     let currentUsername = "";
-    let customNickname = "";
     let typingTimeout = null;
-    const NOTIFICATION_CHIME = new Audio(AUDIO_RESOURCES.chime);
-    NOTIFICATION_CHIME.volume = 0.4;
+    let localChatHistory = []; // In-memory history cache to maintain roster renders
+    let userPresenceData = {}; // Active nick extensions and status mappings
+    const NOTIFICATION_CHIME = new Audio('https://google.com');
+    NOTIFICATION_CHIME.volume = 0.3;
 
     if (localStorage.getItem('mediaClubDarkMode') === 'enabled') {
       document.body.classList.add('dark-mode');
@@ -375,10 +334,9 @@
     function toggleDarkMode() {
       document.body.classList.toggle('dark-mode');
       localStorage.setItem('mediaClubDarkMode', document.body.classList.contains('dark-mode') ? 'enabled' : 'disabled');
-      renderWallpaperControls();
-      applyDefaultWallpaperSetting();
+      updateWallpaperDropdownUI();
       if (currentUsername) {
-        supabase.from('presence').update({ dark_mode: document.body.classList.contains('dark-mode') }).eq('username', currentUsername);
+        clubChannel.publish('presence-sync', { user: currentUsername, dark: document.body.classList.contains('dark-mode') });
       }
     }
 
@@ -406,21 +364,18 @@
       const error = document.getElementById('error-msg');
       if (MEMBER_DB.hasOwnProperty(pin)) {
         currentUsername = MEMBER_DB[pin];
-        customNickname = localStorage.getItem(`nick_${currentUsername}`) || currentUsername;
-        document.getElementById('nickname-input').value = customNickname === currentUsername ? "" : customNickname;
-        
         if (!localStorage.getItem(`theme_${currentUsername}`)) localStorage.setItem(`theme_${currentUsername}`, 'blue');
         
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('chat-screen').style.display = 'flex';
         
-        renderWallpaperControls();
-        applyDefaultWallpaperSetting();
         loadAudioStatePreference();
+        updateWallpaperDropdownUI();
         startPresenceEngine();
         
-        fetchLiveMessages();
-        fetchLivePinnedBanner();
+        // Announce yourself to the unblocked channel stream
+        clubChannel.publish('presence-sync', { user: currentUsername, join: true, textExt: "" });
+        
         listenToLiveDatabaseStream();
       } else {
         error.innerText = "Invalid Join Code. Access Denied.";
@@ -428,76 +383,79 @@
       }
     }
 
-    function saveMyCustomNickname() {
-      const value = document.getElementById('nickname-input').value.trim();
-      customNickname = value !== "" ? value : currentUsername;
-      localStorage.setItem(`nick_${currentUsername}`, customNickname);
-      alert("Nickname saved! It will show on your next messages.");
-    }
-
-    function renderWallpaperControls() {
-      const container = document.getElementById('wallpaper-selector-zone');
+    function updateWallpaperDropdownUI() {
       const isDark = document.body.classList.contains('dark-mode');
-      if (!isDark) {
-        container.innerHTML = `
-          <label class="wp-row"><input type="radio" name="wp-opt" value="light-white" checked onchange="changeWallpaperTheme(this.value)"> ⚪ Pure White</label>
-          <label class="wp-row"><input type="radio" name="wp-opt" value="light-skyblue" onchange="changeWallpaperTheme(this.value)"> 🔷 Sky Blue</label>
-          <label class="wp-row"><input type="radio" name="wp-opt" value="shared-flag" onchange="changeWallpaperTheme(this.value)"> 🇺🇸 American Flag</label>`;
-      } else {
-        container.innerHTML = `
-          <label class="wp-row"><input type="radio" name="wp-opt" value="dark-black" checked onchange="changeWallpaperTheme(this.value)"> ⚫ Solid Black</label>
-          <label class="wp-row"><input type="radio" name="wp-opt" value="dark-darkblue" onchange="changeWallpaperTheme(this.value)"> 🌌 Dark Blue</label>
-          <label class="wp-row"><input type="radio" name="wp-opt" value="shared-flag" onchange="changeWallpaperTheme(this.value)"> 🇺🇸 American Flag</label>`;
-      }
+      const dropdown = document.getElementById('wallpaper-dropdown');
+      const currentVal = dropdown.value;
+      dropdown.innerHTML = "";
+      
+      let options = isDark ? 
+        [{v: "bg-black", t: "Solid Black"}, {v: "bg-dark-blue", t: "Dark Sapphire Blue"}] :
+        [{v: "bg-white", t: "Clean White"}, {v: "bg-sky-blue", t: "Sky Blue"}];
+      options.push({v: "bg-american-flag", t: "American Flag Grid"});
+      
+      options.forEach(opt => {
+        let el = document.createElement('option'); el.value = opt.v; el.textContent = opt.t;
+        dropdown.appendChild(el);
+      });
+      dropdown.value = currentVal || (isDark ? "bg-black" : "bg-white");
+      updateChatWallpaperUI();
     }
 
-    function changeWallpaperTheme(selection) {
-      document.body.classList.remove('bg-light-white', 'bg-light-skyblue', 'bg-dark-black', 'bg-dark-darkblue', 'bg-shared-flag');
-      document.body.classList.add('bg-' + selection);
-      localStorage.setItem(`wall_${currentUsername}`, selection);
+    function updateChatWallpaperUI() {
+      const chatBox = document.getElementById('chat-box');
+      const chosenBg = document.getElementById('wallpaper-dropdown').value;
+      chatBox.className = chosenBg;
     }
 
-    function applyDefaultWallpaperSetting() {
-      const saved = localStorage.getItem(`wall_${currentUsername}`);
-      const isDark = document.body.classList.contains('dark-mode');
-      let fallback = isDark ? 'dark-black' : 'light-white';
-      
-      if (saved) {
-        if (!isDark && saved.startsWith('dark')) fallback = 'light-white';
-        else if (isDark && saved.startsWith('light')) fallback = 'dark-black';
-        else fallback = saved;
-      }
-      
-      changeWallpaperTheme(fallback);
-      const radio = document.querySelector(`input[name="wp-opt"][value="${fallback}"]`);
-      if (radio) radio.checked = true;
+    async function updateMyDisplayNickname() {
+      if (!currentUsername) return;
+      const extension = document.getElementById('nickname-input-field').value.trim();
+      clubChannel.publish('presence-sync', { user: currentUsername, textExt: extension });
+    }
+
+    async function triggerNetworkSound(soundName) {
+      if (!currentUsername) return;
+      clubChannel.publish('chat-event', {
+        name: currentUsername,
+        text: soundName,
+        is_sound: true
+      });
     }
 
     function changeMyTheme(colorName) {
       if (!currentUsername) return;
       localStorage.setItem(`theme_${currentUsername}`, colorName);
-      fetchLiveMessages();
+      renderCachedMessagesFeed();
     }
-
-    async function pinMessage(text) { await supabase.from('pinned').update({ text: text }).eq('id', 1); }
-    async function unpinMessage() { await supabase.from('pinned').update({ text: "" }).eq('id', 1); }
-    async function fetchLivePinnedBanner() {
-      const { data } = await supabase.from('pinned').select('text').eq('id', 1).single();
+    async function pinMessage(text) { 
+      clubChannel.publish('pin-event', { text: text });
+    }
+    async function unpinMessage() { 
+      clubChannel.publish('pin-event', { text: "" });
+    }
+    
+    function renderPinnedBannerUI(text) {
       const banner = document.getElementById('pinned-banner');
       const textField = document.getElementById('pinned-text');
-      if (data && data.text) { banner.style.display = 'flex'; textField.textContent = data.text; } else { banner.style.display = 'none'; }
+      if (text) { banner.style.display = 'flex'; textField.textContent = text; } 
+      else { banner.style.display = 'none'; }
     }
 
     function insertEmoji(emoji) {
       const input = document.getElementById('message-input');
-      if (input.value.length + emoji.length <= 150) { input.value += emoji; input.focus(); updateCharCounter(); handleTypingState(); }
+      if (input.value.length + emoji.length <= 150) {
+        input.value += emoji; input.focus(); updateCharCounter(); handleTypingState();
+      }
     }
 
     async function handleTypingState() {
       if (!currentUsername) return;
-      await supabase.from('presence').update({ is_typing: true, last_seen: new Date().toISOString() }).eq('username', currentUsername);
+      clubChannel.publish('presence-sync', { user: currentUsername, typing: true });
       clearTimeout(typingTimeout);
-      typingTimeout = setTimeout(async () => { await supabase.from('presence').update({ is_typing: false }).eq('username', currentUsername); }, 2000);
+      typingTimeout = setTimeout(() => {
+        clubChannel.publish('presence-sync', { user: currentUsername, typing: false });
+      }, 2000);
     }
 
     function openPollCreatorWizard() { document.getElementById('poll-creator-overlay').style.display = 'flex'; }
@@ -508,18 +466,20 @@
       const opt1 = document.getElementById('poll-form-opt1').value.trim();
       const opt2 = document.getElementById('poll-form-opt2').value.trim();
       const opt3 = document.getElementById('poll-form-opt3').value.trim();
+      
       if (!questionText || !opt1 || !opt2 || !opt3) { alert("Please fill out the question and all 3 choices!"); return; }
-
       const timestampMs = Date.now();
       const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
       
-      const optionsArray = [{ text: opt1, votes: [] }, { text: opt2, votes: [] }, { text: opt3, votes: [] }];
-      await supabase.from('messages').insert([{
-        uid: 'poll_' + timestampMs, name: customNickname, is_poll: true, question: questionText, options: optionsArray, time: timeString, timestamp: timestampMs, theme: myTheme, likes: [], dislikes: []
-      }]);
+      clubChannel.publish('chat-event', {
+        uid: 'poll_' + timestampMs, name: currentUsername, is_poll: true, question: questionText,
+        options: [{ text: opt1, votes: [] }, { text: opt2, votes: [] }, { text: opt3, votes: [] }],
+        time: timeString, timestamp: timestampMs, theme: myTheme, likes: [], dislikes: []
+      });
       
-      document.getElementById('poll-form-q').value = ''; document.getElementById('poll-form-opt1').value = ''; document.getElementById('poll-form-opt2').value = ''; document.getElementById('poll-form-opt3').value = '';
+      document.getElementById('poll-form-q').value = ''; document.getElementById('poll-form-opt1').value = ''; 
+      document.getElementById('poll-form-opt2').value = ''; document.getElementById('poll-form-opt3').value = '';
       closePollCreatorWizard();
     }
 
@@ -527,163 +487,170 @@
       const input = document.getElementById('message-input');
       const rawText = input.value.trim();
       if (rawText === '') return;
-
       const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const myTheme = localStorage.getItem(`theme_${currentUsername}`) || 'blue';
       const timestampMs = Date.now();
       
-      await supabase.from('messages').insert([{ 
-        uid: 'msg_' + timestampMs, name: customNickname, text: rawText, time: timeString, timestamp: timestampMs, theme: myTheme, is_poll: false, likes: [], dislikes: [] 
-      }]);
-
+      clubChannel.publish('chat-event', { 
+        uid: 'msg_' + timestampMs, name: currentUsername, text: rawText, time: timeString, 
+        timestamp: timestampMs, theme: myTheme, is_poll: false, likes: [], dislikes: [] 
+      });
       input.value = ''; updateCharCounter();
-      await supabase.from('presence').update({ is_typing: false }).eq('username', currentUsername);
-    }
-
-    /* NEW: Live Soundboard Real-Time Global Broadcast Function */
-    async function broadcastSoundChime(soundKey) {
-      // Injects a hidden message block that triggers everyone's audio nodes
-      const timestampMs = Date.now();
-      await supabase.from('messages').insert([{
-        uid: 'sound_' + timestampMs, name: currentUsername, text: `[SOUNDBOARD_TRIGGER:${soundKey}]`, time: '', timestamp: timestampMs, theme: 'hide', is_poll: false, likes: [], dislikes: []
-      }]);
+      clubChannel.publish('presence-sync', { user: currentUsername, typing: false });
     }
     async function castPollVote(msgId, optionIndex) {
-      const { data: msg } = await supabase.from('messages').select('options').eq('uid', msgId).single();
-      if (!msg || !msg.options) return;
-      let updatedOptions = msg.options.map(opt => {
-        const votes = Array.isArray(opt.votes) ? opt.votes : [];
-        return { ...opt, votes: votes.filter(user => user !== currentUsername) };
-      });
-      updatedOptions[optionIndex].votes.push(currentUsername);
-      await supabase.from('messages').update({ options: updatedOptions }).eq('uid', msgId);
+      // Broadcast the vote modification action out to the network channel pool
+      clubChannel.publish('action-event', { type: 'vote', msgId: msgId, optIdx: optionIndex, voter: currentUsername });
     }
 
     async function castYtRating(msgId, rateType) {
       if (!currentUsername) return;
-      const { data: targetMsg } = await supabase.from('messages').select('likes, dislikes').eq('uid', msgId).single();
-      if (!targetMsg) return;
-      let currentLikes = Array.isArray(targetMsg.likes) ? targetMsg.likes : [];
-      let currentDislikes = Array.isArray(targetMsg.dislikes) ? targetMsg.dislikes : [];
-      const likeIdx = currentLikes.indexOf(currentUsername);
-      const dislikeIdx = currentDislikes.indexOf(currentUsername);
-
-      if (rateType === 'like') {
-        if (likeIdx > -1) { currentLikes.splice(likeIdx, 1); } else { currentLikes.push(currentUsername); if (dislikeIdx > -1) currentDislikes.splice(dislikeIdx, 1); }
-      } else if (rateType === 'dislike') {
-        if (dislikeIdx > -1) { currentDislikes.splice(dislikeIdx, 1); } else { currentDislikes.push(currentUsername); if (likeIdx > -1) currentLikes.splice(likeIdx, 1); }
-      }
-      await supabase.from('messages').update({ likes: currentLikes, dislikes: currentDislikes }).eq('uid', msgId);
+      // Broadcast your message reaction choice out to all running browsers instantly
+      clubChannel.publish('action-event', { type: 'rating', msgId: msgId, rateType: rateType, rater: currentUsername });
     }
 
-    async function checkTypingIndicator() {
+    function checkTypingIndicatorUI() {
       const indicator = document.getElementById('typing-indicator');
-      const { data } = await supabase.from('presence').select('username, last_seen').eq('is_typing', true).neq('username', currentUsername);
       let typingUsers = [];
-      if (data) { const now = Date.now(); typingUsers = data.filter(u => (now - new Date(u.last_seen).getTime()) < 3000).map(u => u.username); }
+      const now = Date.now();
+      
+      for (let user in userPresenceData) {
+        if (user !== currentUsername && userPresenceData[user].is_typing && (now - userPresenceData[user].last_seen < 4000)) {
+          typingUsers.push(user);
+        }
+      }
       indicator.innerHTML = typingUsers.length > 0 ? `${escapeHtml(typingUsers.join(', '))} is typing...` : '';
     }
 
-    async function fetchLiveMessages() {
+    function renderCachedMessagesFeed() {
       const chatBox = document.getElementById('chat-box'); 
-      const { data: messages } = await supabase.from('messages').select('*').order('timestamp', { ascending: true }).limit(60);
-      if (!messages) return;
       chatBox.innerHTML = '';
       
-      if (messages.length > 0) { 
+      if (localChatHistory.length > 0) { 
         const utilDiv = document.createElement('div'); utilDiv.className = 'chat-utilities'; 
         utilDiv.innerHTML = `<button class="clear-btn" onclick="openClearModal()">Clear Chat History</button>`; 
         chatBox.appendChild(utilDiv); 
       }
       
       let lastTimestamp = null;
-      messages.forEach((msg) => {
-        // Skip rendering hidden operational soundboard triggers to the visible window text stream
-        if (msg.text && msg.text.startsWith('[SOUNDBOARD_TRIGGER:')) return;
-
+      localChatHistory.forEach((msg) => {
         if (msg.timestamp && lastTimestamp && (msg.timestamp - lastTimestamp > 15 * 60 * 1000)) { 
           const divider = document.createElement('div'); divider.className = 'chat-time-divider'; divider.textContent = `— ${msg.time} —`; chatBox.appendChild(divider); 
         }
         if (msg.timestamp) lastTimestamp = msg.timestamp;
         
-        // Match base name for styling colors
-        let baseAccountName = msg.name;
-        for (let pin in MEMBER_DB) { if (msg.name.includes(MEMBER_DB[pin])) baseAccountName = MEMBER_DB[pin]; }
-        
-        const isMe = (baseAccountName === currentUsername); 
+        const isMe = (msg.name === currentUsername); 
         const activeTheme = isMe ? (localStorage.getItem(`theme_${currentUsername}`) || 'blue') : (msg.theme || 'blue'); 
         const wrapper = document.createElement('div'); wrapper.className = `msg-wrapper ${isMe ? 'my-msg' : 'other-msg'}`; 
-        const displayName = isMe ? 'You' : escapeHtml(msg.name);
-        const nameColor = MEMBER_COLORS[baseAccountName] || '#333333';
+        
+        // Apply synchronized suffix customizations from memory maps
+        const userMeta = userPresenceData[msg.name];
+        const suffix = (userMeta && userMeta.nickname_ext) ? ` ${escapeHtml(userMeta.nickname_ext)}` : '';
+        const displayName = isMe ? ('You' + suffix) : (escapeHtml(msg.name) + suffix);
+        const nameColor = MEMBER_COLORS[msg.name] || '#333333';
         
         const totalLikes = msg.likes ? msg.likes.length : 0; const totalDislikes = msg.dislikes ? msg.dislikes.length : 0;
-        let bubbleContentHtml = msg.is_poll ? `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${msg.options.map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.uid}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${(o.votes || []).length}</strong></button>`).join('')}</div></div>` : `<div class="text">${escapeHtml(msg.text)}</div>`;
+        let bubbleContentHtml = msg.is_poll ? 
+          `<div class="poll-card"><div class="poll-question">📊 ${escapeHtml(msg.question)}</div><div class="poll-options-list">${(msg.options || []).map((o,i)=>`<button class="poll-option-btn" onclick="castPollVote('${msg.uid}', ${i})"><span>${escapeHtml(o.text)}</span><strong>🗳️ ${(o.votes || []).length}</strong></button>`).join('')}</div></div>` :
+          `<div class="text">${escapeHtml(msg.text)}</div>`;
 
-        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${baseAccountName}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.is_poll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}<div class="yt-feedback-bar"><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'like')">👍 <span>${totalLikes}</span></button><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'dislike')">👎 <span>${totalDislikes}</span></button></div></div></div>`;
+        wrapper.innerHTML = `<div class="msg-container theme-${activeTheme}"><div class="msg-content-block"><div class="msg-meta"><span class="username-container" style="color:${nameColor};"><div class="msg-status-dot status-user-${msg.name}"></div> ${displayName}</span><span class="timestamp">${msg.time || ''}${!msg.is_poll ? `<button class="pin-action-btn" title="Pin Message" onclick="pinMessage('${escapeHtml(msg.text).replace(/'/g, "\\'")}')">📌</button>` : ''}</span></div>${bubbleContentHtml}<div class="yt-feedback-bar"><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'like')">👍 <span>${totalLikes}</span></button><button class="yt-rate-btn" onclick="castYtRating('${msg.uid}', 'dislike')">👎 <span>${totalDislikes}</span></button></div></div></div>`;
         chatBox.appendChild(wrapper);
       });
       chatBox.scrollTop = chatBox.scrollHeight; updateOnlineStatusUI();
     }
-
-    async function broadcastMyPresence() { if (!currentUsername) return; await supabase.from('presence').upsert({ username: currentUsername, last_seen: new Date().toISOString() }, { onConflict: 'username' }); updateOnlineStatusUI(); }
+    async function broadcastMyPresence() { 
+      if (!currentUsername) return; 
+      clubChannel.publish('presence-sync', { user: currentUsername, heartbeat: true });
+      updateOnlineStatusUI(); 
+    }
+    
     async function updateOnlineStatusUI() { 
-      const { data } = await supabase.from('presence').select('*'); if (!data) return;
       const currentTime = Date.now();
       for (const pin in MEMBER_DB) { 
-        const nameKey = MEMBER_DB[pin]; const userRow = data.find(u => u.username === nameKey); const isOnline = userRow ? (currentTime - new Date(userRow.last_seen).getTime()) < 12000 : false;
-        document.querySelectorAll(`.status-user-${nameKey}`).forEach(dot => { dot.classList.toggle('user-online', isOnline); }); 
+        const nameKey = MEMBER_DB[pin]; 
+        const meta = userPresenceData[nameKey];
+        const isOnline = meta ? (currentTime - meta.last_seen) < 15000 : false;
+        
+        document.querySelectorAll(`.status-user-${nameKey}`).forEach(dot => { 
+          dot.classList.toggle('user-online', isOnline); 
+        }); 
       } 
     }
     
-    function startPresenceEngine() { broadcastMyPresence(); setInterval(broadcastMyPresence, 5000); setInterval(updateOnlineStatusUI, 6000); setInterval(checkTypingIndicator, 1000); window.addEventListener('mousemove', broadcastMyPresence); document.getElementById('message-input').addEventListener('input', broadcastMyPresence); }
+    function startPresenceEngine() { 
+      broadcastMyPresence(); 
+      setInterval(broadcastMyPresence, 5000); 
+      setInterval(updateOnlineStatusUI, 6000); 
+      setInterval(checkTypingIndicatorUI, 1000); 
+      window.addEventListener('mousemove', broadcastMyPresence); 
+      document.getElementById('message-input').addEventListener('input', broadcastMyPresence); 
+    }
+
     function openClearModal() { document.getElementById('confirm-overlay').style.display = 'flex'; }
     function closeClearModal() { document.getElementById('confirm-overlay').style.display = 'none'; }
-    async function executeClearHistory() { await supabase.from('messages').delete().neq('uid', '0'); closeClearModal(); }
+    async function executeClearHistory() { clubChannel.publish('clear-event', { clear: true }); closeClearModal(); }
     function escapeHtml(text) { return text.toString().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function listenToLiveDatabaseStream() {
-      supabase.channel('public-room')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, (payload) => {
-          // INTERCEPT TRIPPED MULTIPLAYER SOUNDBOARD SIGNALS
-          if (payload.eventType === 'INSERT' && payload.new.text && payload.new.text.startsWith('[SOUNDBOARD_TRIGGER:')) {
-            const key = payload.new.text.replace('[SOUNDBOARD_TRIGGER:', '').replace(']', '');
-            if (AUDIO_RESOURCES[key]) {
-              const audioNode = new Audio(AUDIO_RESOURCES[key]);
-              audioNode.volume = 0.5; audioNode.play().catch(()=>{});
-            }
-            return;
-          }
-          fetchLiveMessages();
-          if (payload.eventType === 'INSERT' && payload.new.name !== customNickname) {
-            if (localStorage.getItem(`audioAlerts_${currentUsername}`) !== 'disabled') { NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{}); }
-          }
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'pinned' }, () => { fetchLivePinnedBanner(); })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'presence' }, () => { updateOnlineStatusUI(); })
-        .subscribe();
-    }
+      // 1. Listen for new chat feeds and sound board hooks
+      clubChannel.subscribe('chat-event', (message) => {
+        const payload = message.data;
+        if (payload.is_sound) {
+          const sfx = new Audio(SOUND_EFFECTS_MAP[payload.text]); sfx.volume = 0.5; sfx.play().catch(()=>{});
+          return;
+        }
+        localChatHistory.push(payload);
+        if (localChatHistory.length > 50) localChatHistory.shift();
+        
+        if (payload.name !== currentUsername && localStorage.getItem(`audioAlerts_${currentUsername}`) !== 'disabled') {
+          NOTIFICATION_CHIME.currentTime = 0; NOTIFICATION_CHIME.play().catch(()=>{});
+        }
+        renderCachedMessagesFeed();
+      });
 
-    document.getElementById('unlock-btn').addEventListener('click', verifyMemberPin);
-    document.getElementById('pin-input').addEventListener("keyup", (e) => { if (e.key === "Enter") verifyMemberPin(); });
-    document.getElementById('message-input').addEventListener("keyup", (e) => { if (e.key === "Enter") { sendMessage(); } else { handleTypingState(); } });
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'presence' }, () => { fetchLiveMessages(); updateOnlineStatusUI(); })
-        .subscribe();
-    }
+      // 2. Listen for real-time presence handshakes
+      clubChannel.subscribe('presence-sync', (message) => {
+        const p = message.data;
+        if (!userPresenceData[p.user]) userPresenceData[p.user] = { last_seen: Date.now(), is_typing: false, nickname_ext: "" };
+        userPresenceData[p.user].last_seen = Date.now();
+        if (p.hasOwnProperty('typing')) userPresenceData[p.user].is_typing = p.typing;
+        if (p.hasOwnProperty('textExt')) userPresenceData[p.user].nickname_ext = p.textExt;
+        updateOnlineStatusUI();
+      });
 
-    document.getElementById('unlock-btn').addEventListener('click', verifyMemberPin);
-    document.getElementById('pin-input').addEventListener("keyup", (e) => { if (e.key === "Enter") verifyMemberPin(); });
-    document.getElementById('message-input').addEventListener("keyup", (e) => { if (e.key === "Enter") { sendMessage(); } else { handleTypingState(); } });
+      // 3. Listen for YouTube rating modifications and poll clicks
+      clubChannel.subscribe('action-event', (message) => {
+        const act = message.data;
+        const target = localChatHistory.find(m => m.uid === act.msgId);
+        if (!target) return;
+
+        if (act.type === 'vote' && target.is_poll) {
+          target.options.forEach(o => o.votes = (o.votes || []).filter(u => u !== act.voter));
+          target.options[act.optIdx].votes.push(act.voter);
+        } else if (act.type === 'rating') {
+          if (!target.likes) target.likes = []; if (!target.dislikes) target.dislikes = [];
+          if (act.rateType === 'like') {
+            if (target.likes.includes(act.rater)) target.likes = target.likes.filter(u => u !== act.rater);
+            else { target.likes.push(act.rater); target.dislikes = target.dislikes.filter(u => u !== act.rater); }
+          } else {
+            if (target.dislikes.includes(act.rater)) target.dislikes = target.dislikes.filter(u => u !== act.rater);
+            else { target.dislikes.push(act.rater); target.likes = target.likes.filter(u => u !== act.rater); }
+          }
+        }
+        renderCachedMessagesFeed();
+      });
+
+      clubChannel.subscribe('pin-event', (m) => { renderPinnedBannerUI(m.data.text); });
+      clubChannel.subscribe('clear-event', () => { localChatHistory = []; renderCachedMessagesFeed(); });
+    }
 
 
     /* ==========================================
        UPGRADED ARCADE ENGINE MULTI-GAME ROUTER
        ========================================== */
-    const canvas = document.getElementById('game-canvas'); 
-    const ctx = canvas.getContext('2d');
-    
-    let gameLoopId = null;
-    let activeGame = ""; 
-    let gameActive = false;
+    const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d');
+    let gameLoopId = null, activeGame = "", gameActive = false;
 
     function toggleGameWindow(gameMode) { 
       const win = document.getElementById('game-widget-container'); 
@@ -693,20 +660,30 @@
         win.style.display = 'flex'; canvas.focus(); if(gameMode) activeGame = gameMode; resetGameEngine(); 
       } 
     }
-
     function resetGameEngine() {
       if (gameLoopId) cancelAnimationFrame(gameLoopId);
       gameActive = true;
-      const titleSpan = document.getElementById('game-title-text'); const headerBar = document.getElementById('game-header-element');
+      const titleSpan = document.getElementById('game-title-text');
+      const headerBar = document.getElementById('game-header-element');
 
       if (activeGame === "birdy") {
-        titleSpan.textContent = "🐦 birdy JUMP! Arcade"; headerBar.style.backgroundColor = "#f97316"; headerBar.style.borderColor = "#ea580c"; initBirdyGame();
+        titleSpan.textContent = "🐦 birdy JUMP! Arcade";
+        headerBar.style.backgroundColor = "#f97316";
+        headerBar.style.borderColor = "#ea580c";
+        initBirdyGame();
       } else if (activeGame === "tictactoe") {
-        titleSpan.textContent = "❌ Tic-Tac-Toe (vs Bot)"; headerBar.style.backgroundColor = "#008080"; headerBar.style.borderColor = "#006666"; initTicTacToe();
+        titleSpan.textContent = "❌ Tic-Tac-Toe (vs Bot)";
+        headerBar.style.backgroundColor = "#008080";
+        headerBar.style.borderColor = "#006666";
+        initTicTacToe();
       } else if (activeGame === "pet") {
-        titleSpan.textContent = "🐱 Club Virtual Pet"; headerBar.style.backgroundColor = "#a855f7"; headerBar.style.borderColor = "#9333ea"; initVirtualPet();
+        titleSpan.textContent = "🐱 Club Virtual Pet";
+        headerBar.style.backgroundColor = "#a855f7";
+        headerBar.style.borderColor = "#9333ea";
+        initVirtualPet();
       }
     }
+
     function handleCanvasInteraction(e) {
       if (!gameActive) { resetGameEngine(); return; }
       if (activeGame === "birdy") {
@@ -720,7 +697,9 @@
       }
     }
 
-    canvas.addEventListener('mousedown', handleCanvasInteraction); canvas.addEventListener('touchstart', handleCanvasInteraction); canvas.addEventListener('keydown', handleCanvasInteraction);
+    canvas.addEventListener('mousedown', handleCanvasInteraction);
+    canvas.addEventListener('touchstart', handleCanvasInteraction);
+    canvas.addEventListener('keydown', handleCanvasInteraction);
 
     // --- GAME 1: BIRDY JUMP ---
     let birdY = 150, birdVelocity = 0, birdGravity = 0.4, birdJump = -5.5, pipes = [], score = 0;
@@ -771,10 +750,11 @@
       } drawTicTacToe();
     }
     function checkTttWinner() {
-      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,5,6]];
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
       for (let w of wins) { if (board[w[0]] && board[w[0]] === board[w[1]] && board[w[0]] === board[w[2]]) { gameActive = false; tttStatusText = `${board[w[0]]} Wins!`; return; } }
       if (!board.includes("")) { gameActive = false; tttStatusText = "It's a Draw!"; }
     }
+
     // --- GAME 3: VIRTUAL PET ---
     let hunger = 100, happiness = 100, petAge = 0, petTicks = 0;
     function initVirtualPet() { hunger = 100; happiness = 100; petAge = 0; petTicks = 0; runPetLoop(); }
